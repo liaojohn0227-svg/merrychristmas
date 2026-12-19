@@ -1,0 +1,755 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>一個也不漏掉｜完整動態故事書 v7</title>
+<style>:root{--ink:#344b41;--paper:#f7f5ed;--sage:#a9b99d;--rust:#b9695d;--cursor-size:72px;font-family:"Microsoft JhengHei","PingFang TC",system-ui,sans-serif;color:var(--ink)}*{box-sizing:border-box}body{margin:0;overflow:hidden;background:#263b33;min-height:100vh;user-select:none}button,input,textarea{font:inherit}button{border:0;border-radius:12px;background:#eeeee3;color:#344b41;padding:12px 18px;font-weight:700;transition:background .15s}button:hover{background:#dce5d5}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:4px solid #527b8b;outline-offset:4px}button:disabled{opacity:.45}.primary{background:#46644f;color:#fffdf5}.primary:hover{background:#354e3c}.danger{color:#933f36}#viewport{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);overflow:hidden}#stage{position:relative;width:1600px;height:900px;transform-origin:0 0;overflow:hidden;background:var(--paper)}#scene{position:absolute;inset:0;overflow:hidden}#grain{position:absolute;inset:0;filter:url(#paper-grain);background:#fff;opacity:.14;pointer-events:none;mix-blend-mode:multiply}.world{position:absolute;inset:0;width:100%;height:100%}.paper-cut{filter:url(#paper-shadow)}.title{position:absolute;left:100px;right:100px;top:70px;margin:0;text-align:center;font-size:64px;font-weight:800;letter-spacing:4px;line-height:1.35}.subtitle{position:absolute;top:160px;left:120px;right:120px;text-align:center;font-size:32px;line-height:1.7}.eyebrow{font-size:22px;letter-spacing:8px;color:#6f8171;font-weight:700;margin-bottom:16px}.quiet{color:#f7f5ed;text-shadow:0 2px 8px #22374966}.scene-button{position:absolute;z-index:4;font-size:30px;padding:20px 35px;border-radius:18px;box-shadow:0 5px 0 #344b4115}.caption{position:absolute;bottom:75px;left:100px;right:100px;text-align:center;font-size:42px;font-weight:700;line-height:1.55}.paper-label{background:#faf8f0ef;box-shadow:0 5px 0 #344b4110;padding:16px 32px;border-radius:8px;display:inline-block}.counter{position:absolute;right:100px;top:70px;min-width:170px;text-align:center;font-size:80px;font-weight:850;color:#405d49;background:#fffdf3ec;padding:15px 35px;border-radius:40% 44% 38% 42%;line-height:1.1}.counter small{font-size:23px;display:block;font-weight:600;margin-top:9px;letter-spacing:4px}.hero-copy{position:absolute;left:110px;top:170px;width:680px}.hero-copy h1{font-size:100px;line-height:1.2;letter-spacing:7px;margin:18px 0 24px}.hero-copy p{font-size:30px;line-height:1.8;margin:0}.hero-copy button{font-size:30px;margin-top:44px;padding:22px 36px;box-shadow:0 5px 0 #344b4115}.quiz-question{position:absolute;top:200px;left:160px;right:160px;text-align:center;font-size:68px;font-weight:800;line-height:1.5}.quiz-answer{position:absolute;top:440px;left:300px;right:300px;text-align:center;color:#43674e;font-size:90px;font-weight:850;line-height:1.4}.quiz-reveal{position:absolute;bottom:150px;left:50%;transform:translateX(-50%);font-size:30px;padding:20px 40px}.small-action{position:absolute;right:110px;bottom:100px;font-size:24px;padding:16px 24px}.choices{position:absolute;left:210px;right:210px;top:245px;display:grid;gap:25px}.choice{text-align:left;font-size:36px;line-height:1.5;padding:26px 34px;border-radius:16px;background:#faf9f1;box-shadow:0 5px 0 #51654a18}.choice b{display:inline-block;margin-right:24px;width:46px;color:#7c987c}.choice.selected{background:#d5e1ce;outline:4px solid #718e72}.feedback{position:absolute;top:690px;left:180px;right:180px;text-align:center;font-size:34px;line-height:1.6}.map-location{position:absolute;font-size:31px;background:#fffdf2f2;padding:15px 27px;border-radius:40px;box-shadow:0 5px 0 #344b4118}.map-location.visited{background:#d6e3d2}.location-result{position:absolute;inset:160px 260px 100px;background:#faf8eff5;border-radius:24px;box-shadow:0 14px 50px #253a3429;text-align:center;padding:50px}.location-result h2{font-size:52px;margin:5px 0 15px}.location-result p{font-size:39px;line-height:1.6;margin:20px 0}.location-result button{font-size:28px;margin:15px;padding:16px 30px}.dual-panel{position:absolute;top:0;bottom:0;width:50%;overflow:hidden}.dual-left{left:0;background:#657b94}.dual-right{right:0;background:#71869b;border-left:9px solid #f4f0e5}.dual-label{position:absolute;bottom:65px;left:55px;right:55px;font-size:40px;text-align:center;color:#fffdf4;line-height:1.6}.static-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.message-box{position:absolute;top:70px;left:95px;max-width:780px;background:#f9f7eef2;padding:30px 44px;border-radius:14px;box-shadow:0 5px 0 #263c3518;font-size:49px;font-weight:750;line-height:1.65}.message-box.centered{left:200px;right:200px;max-width:none;text-align:center}.message-box.night{color:#fffdf3;background:#30465ad9}.gospel-ask{position:absolute;left:100px;top:115px;width:750px;font-size:48px;line-height:1.6;color:#fffdf2}.summary-lines{position:absolute;left:160px;top:105px;width:1130px;display:grid;gap:23px}.summary-line{font-size:45px;font-weight:700;line-height:1.6;background:#fcfaf1ee;border-radius:12px;padding:20px 30px}.summary-title{position:absolute;top:105px;left:100px;right:100px;text-align:center;font-size:91px;font-weight:850;letter-spacing:7px}.prayer-label{position:absolute;top:260px;left:300px;right:300px;font-size:43px;text-align:center;line-height:1.8}#verse-layer{position:absolute;inset:0;z-index:20;background:#253c3780;display:flex;align-items:center;justify-content:center}#verse-layer[hidden]{display:none}.verse-paper{width:1320px;max-height:740px;background:#fbf9f0f5;padding:48px 65px;border-radius:20px;box-shadow:0 10px 25px #20332930}.verse-reference{font-size:31px;letter-spacing:3px;color:#5f7963;margin:0 0 26px}.verse-text{font-size:43px;line-height:1.75;font-weight:650;margin:0}.verse-text sup{font-size:21px;margin-right:8px;color:#82957e}.verse-paper button{display:block;margin:25px 0 0 auto;font-size:24px}#dock-zone{position:fixed;bottom:0;height:26px;width:100%;z-index:40}#dock{position:fixed;bottom:14px;left:50%;transform:translate(-50%,calc(100% + 30px));display:flex;align-items:center;gap:7px;padding:9px 12px;background:#fbfaf1f5;border:1px solid #d8dfd2;border-radius:18px;box-shadow:0 8px 45px #0d231c35;z-index:60;opacity:0;transition:transform .2s,opacity .2s;white-space:nowrap;max-width:98vw}#dock.shown,#dock.pinned,#dock:focus-within{transform:translate(-50%,0);opacity:1}#dock button{padding:10px 12px;font-size:15px}#scene-label{padding:0 10px;font-size:13px;color:#6f7b6b;min-width:105px}dialog{position:fixed;border:0;border-radius:22px;padding:28px 34px;color:#344b41;background:#fbf9f1;max-width:min(920px,94vw);width:860px;max-height:90vh;overflow:auto;box-shadow:0 20px 100px #122b3260;z-index:100}dialog::backdrop{background:#18332c88}.dialog-head{display:flex;justify-content:space-between;align-items:center;gap:16px}.dialog-head h2{margin:0;font-size:28px}.dialog-head button{font-size:20px}.muted{color:#71816f;font-size:14px;line-height:1.7}#scene-list{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:22px 0}#scene-list button{text-align:left;font-size:15px;padding:15px}#scene-list button.active{background:#49684f;color:#fffdf6}.settings{display:grid;gap:18px;background:#eeeee3;border-radius:12px;padding:20px}.settings label{display:flex;align-items:center;gap:16px}.settings input[type=range]{flex:1}.settings input[type=checkbox]{width:21px;height:21px;accent-color:#567658}.shortcuts{font-size:15px;line-height:2.1;color:#5a705d}.dialog-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}textarea{width:100%;resize:vertical;user-select:text;background:#fffef8;border:1px solid #d1dbcc;border-radius:12px;padding:18px;color:#344b41;font-size:17px;line-height:1.8}#notice{position:fixed;left:50%;top:25px;transform:translateX(-50%);background:#fbf9ef;padding:12px 25px;border-radius:14px;z-index:120;pointer-events:none;opacity:0;transition:opacity .15s;font-size:17px}#notice.visible{opacity:1}#large-cursor{position:fixed;left:0;top:0;width:var(--cursor-size);height:calc(var(--cursor-size)*1.2);pointer-events:none;z-index:2147483647;display:none;transform:translate(-6px,-5px);filter:drop-shadow(1px 3px 2px #0004)}#large-cursor svg{width:100%;height:100%}body.cursor-ready,body.cursor-ready *{cursor:none!important}body.cursor-ready #large-cursor{display:block}.ambient .sheep-bob{animation:bob 4s ease-in-out infinite;transform-box:fill-box;transform-origin:center bottom}.ambient .sheep-bob:nth-child(3n){animation-delay:-1.5s;animation-duration:5s}.ambient .sheep-bob:nth-child(4n){animation:none}.butterfly-flap{animation:flap .7s ease-in-out infinite;transform-origin:center;transform-box:fill-box}.confetti{position:absolute;inset:0;pointer-events:none;overflow:hidden}.confetti i{position:absolute;width:12px;height:23px;top:-30px;animation:fall 2.6s ease-in forwards}.paused *,body.reduce-motion *{animation-play-state:paused!important}body.reduce-motion *{transition:none!important}@keyframes bob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-3px) rotate(1deg)}}@keyframes flap{50%{transform:scaleX(.6) rotate(8deg)}}@keyframes fall{to{top:100%;transform:rotate(320deg)}}@media(pointer:coarse){#large-cursor{display:none!important}body.cursor-ready,body.cursor-ready *{cursor:auto!important}#dock{gap:4px;overflow:auto;justify-content:flex-start;width:98vw}#dock button{font-size:13px}#scene-label{display:none}}@media(prefers-reduced-motion:reduce){.ambient .sheep-bob,.butterfly-flap,.confetti i{animation:none}}@media(max-width:900px){#dock{gap:3px;overflow:auto;justify-content:flex-start;width:98vw}#dock button{font-size:12px;padding:9px}#scene-label{display:none}dialog{padding:20px}#scene-list{grid-template-columns:repeat(2,1fr)}}
+
+.camera{position:absolute;inset:0;width:1600px;height:900px;transform-origin:0 0;will-change:transform}.scene-bg{position:absolute;inset:0;background-size:100% 100%;background-repeat:no-repeat}.cast{position:absolute;inset:0}.actor{position:absolute;transform-origin:50% 85%;will-change:transform}.body-motion,.sprite{position:absolute;inset:0}.sprite{background-repeat:no-repeat;transform-origin:50% 80%}.actor.breathe .body-motion{animation:paper-breathe 4.7s ease-in-out var(--delay) infinite}.actor.grazing .body-motion{animation:nibble 3.8s ease-in-out var(--delay) infinite}.actor.sleeping .body-motion{animation:paper-breathe 5.5s ease-in-out var(--delay) infinite}.actor.walk-sheep .sprite{animation:sheep-stride .68s steps(1,end) infinite}.actor.walk-sheep .body-motion{animation:walking-sway .68s ease-in-out infinite}.actor.walk-man .sprite{animation:man-stride .8s steps(1,end) infinite}.actor.walk-man .body-motion{animation:walking-sway .8s ease-in-out infinite}.actor.waiting-idle .body-motion{animation:waiting-sway 7s ease-in-out infinite}.actor.travel-loop{animation:search-travel 12s ease-in-out infinite alternate}.foreground-leaves{position:absolute;bottom:-18px;left:-70px;width:250px;height:70px;border-radius:100% 100% 0 0;background:#8fa18a42;filter:blur(1px);pointer-events:none}.sheepfold{position:absolute;left:980px;top:460px;width:510px;height:340px;border:14px solid #b6a58a;border-radius:16px;background:#a4b39b55;box-shadow:0 7px 0 #62554622}.sheepfold:after{content:'';position:absolute;left:-14px;right:-14px;top:35px;border-top:10px solid #b6a58a}.sheepfold i{position:absolute;top:-30px;width:20px;height:380px;border-radius:5px;background:#b6a58a}.sheepfold i:nth-child(1){left:0}.sheepfold i:nth-child(2){right:0}.sheepfold i:nth-child(3){left:52%;height:30px}.book-half{position:absolute;top:0;bottom:0;width:800px;overflow:hidden}.left-half{left:0}.right-half{left:800px;border-left:8px solid #f6f1e6}.half-bg{position:absolute;inset:0;background-size:auto 100%;background-position:20% center}.right-half .half-bg{background-position:80% center}.book-half p{position:absolute;left:50px;right:50px;bottom:55px;text-align:center;font-size:40px;color:#fffdf5;text-shadow:0 2px 4px #304755}.search-reveal{inset:auto 110px 70px 900px;padding:24px;max-height:620px;background:#faf8f0ed}.search-reveal h2{font-size:35px}.search-reveal svg{width:120px;height:75px}.search-reveal p{font-size:27px}.search-reveal button{font-size:23px;padding:12px 15px;margin:6px}.quiet-pan{animation:quiet-pan 28s ease-in-out infinite alternate;transform-origin:70% 65%}.quiet-cinema .camera{animation:gentle-camera 28s ease-in-out infinite alternate;transform-origin:50% 65%}.reading .quiet-pan,.reading .quiet-cinema .camera{animation-play-state:paused}.reading .actor .body-motion{animation-play-state:paused}.paused *{animation-play-state:paused!important}#click-ripple{position:fixed;width:58px;height:58px;border:4px solid #fffdf2;border-radius:50%;box-shadow:0 0 0 2px #44604c;z-index:2147483646;pointer-events:none;animation:click-wave .5s ease-out forwards}#scene .title{z-index:4}#scene .counter{z-index:4;background:#fffdf2ed}#scene .message-box{z-index:6}#scene .choices,#scene .map-location{z-index:4}#scene .location-result{z-index:7}.quiet-cinema .message-box{font-size:45px}.hero-copy{z-index:5}.flock-slot{position:static}@keyframes paper-breathe{0%,100%{transform:scale(1) rotate(-.45deg)}50%{transform:scale(1.012,1.02) rotate(.45deg)}}@keyframes nibble{0%,100%{transform:rotate(0)}30%,70%{transform:rotate(3deg) translateY(3px)}}@keyframes walking-sway{0%,100%{transform:translateY(0) rotate(-1.4deg)}25%,75%{transform:translateY(-6px) rotate(0)}50%{transform:translateY(0) rotate(1.4deg)}}@keyframes sheep-stride{0%,100%{background-position:0% 50%}33%{background-position:50% 50%}66%{background-position:100% 50%}}@keyframes man-stride{0%,100%{background-position:50% 0%}50%{background-position:100% 0%}}@keyframes waiting-sway{0%,100%{transform:rotate(-1deg) scale(1)}50%{transform:rotate(1deg) scale(1.015)}}@keyframes search-travel{from{translate:0 0}to{translate:-140px 0}}@keyframes quiet-pan{from{transform:scale(1)}to{transform:scale(1.035)}}@keyframes gentle-camera{from{transform:scale(1)}to{transform:scale(1.025)}}@keyframes click-wave{to{opacity:0;transform:scale(1.65)}}
+.sheepfold{left:560px;top:440px;width:930px;height:365px}.sheepfold i{height:405px}.counting-walk .body-motion{animation:walking-sway .5s ease-in-out infinite}.actor[data-kind="lamb"][data-pose="0"] .sprite:before,.actor[data-kind="lamb"][data-pose="0"] .sprite:after{content:'';position:absolute;top:35%;width:9%;height:10%;border-radius:50%;background:#f2cfae;border-bottom:2px solid #66503e;opacity:0;animation:eyelid 6.7s var(--delay) infinite}.actor[data-kind="lamb"][data-pose="0"] .sprite:before{left:40.5%}.actor[data-kind="lamb"][data-pose="0"] .sprite:after{left:60.5%}@keyframes eyelid{0%,95%,99%,100%{opacity:0}96%,98%{opacity:1}}.reading .actor .sprite:before,.reading .actor .sprite:after{animation-play-state:paused}.quiet-cinema .actor .sprite:before,.quiet-cinema .actor .sprite:after{animation-duration:9s}
+
+.habitat-sky,.habitat-ground{position:absolute;inset:0;pointer-events:none}.habitat-ground{z-index:2}.cast{z-index:1}.env-piece{position:absolute;transform-origin:50% 96%;will-change:transform}.env-texture{width:100%;height:100%;background-image:var(--art-environment);background-size:200% 200%;background-repeat:no-repeat}.cloud{transform-origin:50% 50%;animation:cloud-drift 47s ease-in-out var(--wind-delay) infinite alternate}.cloud-far{animation-duration:67s;opacity:.9}.cloud-low{animation-duration:39s;opacity:.83}.tree-crown{transform-origin:30% 78%;animation:crown-wind 6.8s ease-in-out var(--wind-delay) infinite}.grass-sway{animation:grass-wind 3.9s ease-in-out var(--wind-delay) infinite}.flower-sway{animation:flower-wind 5.7s ease-in-out var(--wind-delay) infinite}.wind-leaf{position:absolute;width:12px;height:6px;background:#96ab84;border-radius:90% 0 90% 0;opacity:0;animation:leaf-flight 19s linear var(--wind-delay) infinite}.river-current{position:absolute;inset:0;width:100%;height:100%;opacity:.42}.river-current path{fill:none;stroke:#f8faf1;stroke-width:3;stroke-linecap:round;stroke-dasharray:30 85 14 120;animation:river-flow 11s linear infinite}.habitat-walk .sprite{animation:ordinary-stride .74s steps(1,end) infinite!important}.habitat-walk .body-motion{animation:walking-sway .74s ease-in-out infinite!important}.habitat-rest .env-piece{animation-duration:16s}.habitat-rest .cloud{animation-duration:90s}.habitat-rest .wind-leaf{display:none}.habitat-rest .grass-sway{animation-duration:14s}.reading .habitat-sky *,.reading .habitat-ground *{animation-play-state:paused!important}.paused .habitat-walk *,.reduce-motion .habitat-walk *{animation-play-state:paused!important}.habitat-live .cast .actor{cursor:inherit}.quiet-cinema .habitat-ground{opacity:.55}@keyframes ordinary-stride{0%,100%{background-position:0% 0%}33%{background-position:50% 0%}66%{background-position:100% 0%}}@keyframes cloud-drift{from{translate:-75px 0}to{translate:95px 7px}}@keyframes crown-wind{0%,100%{transform:rotate(-1.2deg) skewX(-.6deg)}50%{transform:rotate(1.8deg) skewX(.9deg)}}@keyframes grass-wind{0%,100%{transform:rotate(-7deg) skewX(-3deg)}50%{transform:rotate(10deg) skewX(4deg)}}@keyframes flower-wind{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(6deg)}}@keyframes leaf-flight{0%,10%{opacity:0;transform:translate(0,0) rotate(0)}18%{opacity:.7}65%{opacity:.55}85%,100%{opacity:0;transform:translate(var(--leaf-x),var(--leaf-y)) rotate(390deg)}}@keyframes river-flow{to{stroke-dashoffset:-620}}
+#film-butterfly{animation:butterfly-hover 5.5s ease-in-out infinite}@keyframes butterfly-hover{0%,100%{transform:translate(0,0) rotate(-4deg)}30%{transform:translate(16px,-18px) rotate(6deg)}65%{transform:translate(-12px,8px) rotate(-5deg)}}
+.bird-track{position:absolute;left:-150px;width:90px;height:110px;animation:bird-crossing var(--bird-duration) linear var(--bird-delay) infinite;z-index:1}.bird-puppet{position:relative;animation:bird-bob 2.7s ease-in-out infinite}.bird-sprite{position:absolute;inset:0;background-image:var(--art-birds);background-size:400% 100%;background-repeat:no-repeat;animation:bird-wings 1.15s steps(1,end) infinite}.bird-reverse{animation-direction:reverse}.bird-reverse .bird-sprite{scale:-1 1}.tree-crown{z-index:2}.habitat-rest .bird-track{display:none}@keyframes bird-crossing{0%{transform:translate(-150px,10px)}72%,100%{transform:translate(1900px,-24px)}}@keyframes bird-bob{0%,100%{translate:0 0;rotate:-2deg}50%{translate:0 -8px;rotate:2deg}}@keyframes bird-wings{0%,100%{background-position:0% 0}25%{background-position:33.333% 0}50%{background-position:66.666% 0}75%{background-position:100% 0}}
+
+.route-world .cast{z-index:2}.route-front{position:absolute;inset:0;z-index:3;pointer-events:none}.near-stone{position:absolute;left:-80px;bottom:-55px;width:250px;height:245px;background:#bcb099;clip-path:polygon(0 35%,53% 3%,93% 35%,100% 100%,0 100%);filter:url(#paper-grain);opacity:.85;display:none}.canyon-front .near-stone{display:block}.near-grass{position:absolute;right:-20px;bottom:-20px;width:230px;height:150px;background:#8fa58b;clip-path:polygon(0 100%,15% 35%,27% 77%,42% 8%,52% 72%,82% 24%,73% 84%,100% 51%,100% 100%);transform-origin:bottom center;animation:grass-wind 5s ease-in-out infinite}.actor:after{content:'';position:absolute;bottom:7%;left:24%;width:52%;height:4%;background:#34483728;border-radius:50%;z-index:-1;filter:blur(3px)}.route-caption{position:absolute;left:180px;right:180px;bottom:72px;z-index:7;text-align:center;font-size:35px;line-height:1.6;color:#344b41;background:#fbf8eeec;padding:19px 30px;border-radius:13px}.trail-marks{position:absolute;left:640px;top:665px;width:220px;height:75px;rotate:-12deg}.trail-marks i{position:absolute;width:8px;height:14px;border-radius:45%;background:#89765d;box-shadow:11px 10px #89765d}.distant-flock{position:absolute;left:140px;top:260px;width:1600px;height:900px;transform:scale(.13);transform-origin:0 0;opacity:.78}#water-reflection{position:absolute;left:390px;top:720px;width:290px;height:180px;overflow:hidden;opacity:.25;transform:scaleY(-.65);transform-origin:50% 0;filter:blur(1px);pointer-events:none}#water-reflection.rippling{animation:reflection-ripple 1.6s ease-in-out infinite}.dual-book .book-half{transition:width .65s ease,left .65s ease;will-change:width,left}.dual-book.focus-left .left-half{width:1050px;z-index:2}.dual-book.focus-left .right-half{left:1050px;width:550px;opacity:.65}.dual-book.focus-right .left-half{width:550px;opacity:.65}.dual-book.focus-right .right-half{left:550px;width:1050px;z-index:2}.dual-question{position:absolute;left:180px;right:180px;top:60px;z-index:6;font-size:40px;text-align:center;line-height:1.6;color:#fffaf0;background:#304657dc;padding:22px 28px;border-radius:13px}.climb-idle .body-motion{animation:climb-sway 1s ease-in-out infinite}.silent-entry{display:block;margin-top:15px!important;font-size:20px!important;padding:12px 22px!important;background:#f7f4e9cf}.route-world.night-route .near-grass{background:#7a9289}.paused .book-half{transition:none}.reading .route-front *{animation-play-state:paused!important}@keyframes reflection-ripple{50%{transform:scaleY(-.61) skewX(5deg);opacity:.14}}@keyframes climb-sway{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-8px) rotate(1.5deg)}}
+.distant-flock{left:80px;top:390px}#water-reflection{left:470px;top:785px;width:290px;height:155px;transform:none;opacity:.24}#water-reflection>.actor{transform:translateY(145px) scaleY(-.5);transform-origin:50% 0}#water-reflection.rippling{animation:water-wobble 1.6s ease-in-out infinite}.dual-book .right-half .half-bg{filter:brightness(.91) saturate(.88)}@keyframes water-wobble{50%{transform:skewX(3deg);opacity:.15}}
+#water-reflection>.actor .body-motion{animation:none}.tour-leaf{position:absolute;width:14px;height:8px;border-radius:85% 0 85% 0;background:#a9ae80;z-index:5;rotate:25deg}.tour-bird{position:absolute;width:55px;height:73px;z-index:4}.tour-bird .bird-sprite{animation-duration:1.3s}
+#water-reflection{pointer-events:none}
+/* The approved PNGs already contain paper fibres; avoid a redundant full-screen turbulence pass. */
+#grain{display:none}
+
+.evidence-branch{position:absolute;left:850px;top:485px;width:180px;height:160px;z-index:3;pointer-events:none}.evidence-branch svg{width:100%;height:100%;overflow:visible}.evidence-tracks{position:absolute;inset:0;width:1600px;height:900px;pointer-events:none;z-index:0}.evidence-print{transition:none}.small-decision{position:absolute;left:170px;top:100px;max-width:750px;padding:18px 30px;border-radius:28px 28px 28px 5px;background:#faf7edec;color:#4d6255;font-size:34px;line-height:1.55;z-index:7;box-shadow:0 4px 14px #344b4320}.inference-question{position:absolute;left:140px;right:140px;top:48px;padding:20px 28px;background:#faf8eeed;color:#3c5548;text-align:center;font-size:36px;line-height:1.5;border-radius:18px;z-index:7;box-shadow:0 4px 16px #304b3412}.mystery-rock{position:absolute;left:1160px;top:555px;width:230px;height:160px;z-index:4;--reveal:0}.mystery-rock svg{width:100%;height:100%;overflow:visible}.mystery-rock .rock-cover{transform:translateX(calc(var(--reveal)*130px));opacity:calc(1 - var(--reveal)*.5)}.mystery-rock .stone-detail{opacity:var(--reveal)}.mystery-rock.revealed{--reveal:1}.music-credit{font-size:15px;line-height:1.6}.route-world .evidence-branch{filter:drop-shadow(2px 3px 2px #31463215)}
+.route-world .cast>.actor{z-index:1}.stone-result{top:48px;bottom:auto}
+</style>
+</head>
+<body>
+<svg aria-hidden="true" width="0" height="0" style="position:absolute;overflow:hidden"><defs>
+<filter id="paper-grain"><feTurbulence type="fractalNoise" baseFrequency=".72" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope=".16"/></feComponentTransfer><feBlend in="SourceGraphic" mode="multiply"/></filter>
+<filter id="paper-shadow" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="1" dy="4" stdDeviation="2" flood-color="#344b43" flood-opacity=".14"/></filter>
+<symbol id="sheep" viewBox="0 0 220 210">
+<path fill="#8e705a" d="M49 150l5 42q10 9 18-1l3-40zm92 0l2 42q10 9 19-1l4-43z"/>
+<path fill="#fcfaf3" d="M32 83Q12 70 27 54Q21 32 44 29Q53 9 74 20Q91 4 110 18Q133 7 145 24Q169 16 179 40Q204 39 198 66Q219 80 201 99Q214 119 193 130Q197 154 174 158Q163 179 143 168Q120 184 101 171Q78 185 61 170Q36 178 32 156Q7 153 16 132Q-2 113 19 98Z"/>
+<ellipse fill="#f2cfae" cx="110" cy="70" rx="58" ry="48"/>
+<path fill="#f0c9a6" d="M59 43Q29 40 27 66Q30 84 48 74L69 52zm102 0q30-3 32 23q-3 18-21 8l-21-22z"/>
+<path fill="#fffdf7" d="M56 40Q44 23 61 17Q69 1 84 10Q101-2 113 9Q132-1 140 14Q159 11 163 28Q177 42 160 49Q149 61 137 49Q122 62 110 49Q93 61 82 48Q68 58 56 40Z"/>
+<ellipse fill="#47392e" cx="87" cy="68" rx="9" ry="13"/><ellipse fill="#47392e" cx="136" cy="68" rx="9" ry="13"/>
+<ellipse fill="#fffdf8" cx="84" cy="62" rx="3" ry="4"/><ellipse fill="#fffdf8" cx="133" cy="62" rx="3" ry="4"/>
+<path d="M103 88q10 12 21-1" fill="none" stroke="#66503e" stroke-width="5" stroke-linecap="round"/>
+</symbol>
+<symbol id="red-sheep" viewBox="0 0 220 210"><use href="#sheep"/><path fill="#b9695d" d="M56 107Q109 133 165 106L168 120Q112 147 53 121Z"/><path fill="#b9695d" d="M149 121l-5 38l22 3l-3-43z"/></symbol>
+<symbol id="sleep-sheep" viewBox="0 0 220 210"><use href="#sheep"/><ellipse fill="#f2cfae" cx="87" cy="68" rx="14" ry="18"/><ellipse fill="#f2cfae" cx="136" cy="68" rx="14" ry="18"/><path d="M78 69q9 9 18 0m31 0q9 9 18 0" fill="none" stroke="#66503e" stroke-width="4" stroke-linecap="round"/></symbol>
+<symbol id="graze-sheep" viewBox="0 0 220 210"><path fill="#8e705a" d="M49 150l5 42h18l3-42zm92 0l2 42h19l4-44z"/><path fill="#fcfaf3" d="M32 83Q12 70 27 54Q21 32 44 29Q53 9 74 20Q91 4 110 18Q133 7 145 24Q169 16 179 40Q204 39 198 66Q219 80 201 99Q214 119 193 130Q197 154 174 158Q163 179 143 168Q120 184 101 171Q78 185 61 170Q36 178 32 156Q7 153 16 132Q-2 113 19 98Z"/><g transform="translate(40 76) rotate(18 110 70)"><ellipse fill="#f2cfae" cx="110" cy="70" rx="50" ry="40"/><path fill="#f0c9a6" d="M65 48Q36 48 39 73Q45 87 60 72zm90 0q29 0 26 25q-6 14-21-1z"/><path fill="#fffdf7" d="M65 40q-12-20 11-22q14-18 32-4q23-12 35 6q25-2 18 22q-15 14-30 4q-17 12-30 0q-22 13-36-6z"/><path d="M80 72q9 7 17 0m30 0q9 7 17 0" fill="none" stroke="#66503e" stroke-width="4" stroke-linecap="round"/><path d="M111 101l-5 15m7-10l10 9" stroke="#82976c" stroke-width="5"/></g></symbol>
+<symbol id="black-sheep" viewBox="0 0 220 210"><use href="#sheep"/><path fill="#6b645e" d="M32 110q75 38 165-3l-4 23q4 24-19 28q-11 21-31 10q-23 16-42 3q-23 14-40-1q-25 8-29-14q-25-3-16-24z"/></symbol>
+<symbol id="shepherd" viewBox="0 0 280 460">
+<path d="M224 425V71q0-44 28-44q29 0 24 39" fill="none" stroke="#8e6b47" stroke-width="13" stroke-linecap="round"/>
+<path fill="#89705b" d="M85 415l-8 29q15 12 36 1l7-30zm78 0l5 31q20 8 32-3l-13-30z"/>
+<path fill="#b18770" d="M63 162Q31 185 33 251l-21 55l42 11l30-78L64 424q67 21 144-1l-36-185l23 31l40-40l-19-28l-27 11l-22-49z"/>
+<path fill="#efebe0" d="M99 168l-23 253q56 15 101-1l-31-252z"/>
+<path fill="#987356" d="M87 276l74-3l5 20l-82 4z"/>
+<path fill="#f1c8a5" d="M64 87q0-69 64-69q71 0 70 75l-14 55q-41 45-85 1z"/>
+<path fill="#68513e" d="M70 103q14 15 31 3q28 29 64-2q12 10 26-1l-7 48q-27 48-60 32q-45-12-54-80z"/>
+<path d="M116 128q14 14 29-1" fill="none" stroke="#fff7e8" stroke-width="6" stroke-linecap="round"/>
+<ellipse fill="#483a2e" cx="101" cy="87" rx="5" ry="9"/><ellipse fill="#483a2e" cx="156" cy="87" rx="5" ry="9"/>
+<path fill="#eee9df" d="M53 105Q31 28 87 6q66-28 109 29l13 136l-33-8l-11-103q-43-26-90 1l3 105l-32 12z"/>
+<path d="M60 48q64-35 130-5" fill="none" stroke="#997d66" stroke-width="13"/>
+<path fill="#edc5a3" d="M197 213q20-19 34-7l6 20q-7 26-26 11z"/>
+</symbol>
+<symbol id="tree" viewBox="0 0 360 500"><path fill="#a4846c" d="M152 192l13 307h57l-27-211l83-115l-26-17l-67 85l-13-73z"/><path fill="#aab99d" d="M66 203Q3 192 17 128Q-7 72 57 59Q66 4 120 20Q163-15 202 16Q261-1 281 46Q350 39 341 104Q384 151 332 185Q303 238 249 211Q198 246 166 216Q103 250 66 203Z"/><path fill="#93a98e" d="M46 185q42 27 87 4q34 28 73 1q59 29 116-18q-19 69-73 39q-51 35-83 5q-63 34-100-13z"/></symbol>
+<symbol id="butterfly" viewBox="0 0 100 80"><path fill="#e3c781" d="M48 41Q5-17 5 24Q-1 54 47 49Q6 68 26 77Q48 84 50 48Q60 88 82 72Q97 55 55 47Q105 43 94 15Q78-12 52 40Z"/><path stroke="#826c4b" stroke-width="5" d="M50 29v33"/></symbol>
+<symbol id="star" viewBox="0 0 100 100"><path fill="currentColor" d="M50 0l13 33l36 3l-28 23l9 36l-30-20l-30 20l9-36L1 36l36-3z"/></symbol>
+</defs></svg>
+<main id="viewport" aria-label="互動故事投影畫面"><div id="stage"><div id="scene"></div><div id="verse-layer" hidden></div><div id="grain" aria-hidden="true"></div></div></main>
+<div id="dock-zone" aria-hidden="true"></div>
+<nav id="dock" aria-label="主領控制列">
+<button data-action="back" title="返回上一個狀態（←）" aria-label="返回">←</button>
+<span id="scene-label"></span>
+<button class="primary" data-action="next" id="next-button">下一步 →</button>
+<button data-action="pause" id="pause-button" title="暫停／繼續短動畫（P）">暫停</button>
+<button data-action="verse" title="顯示／隱藏目前經文（E）">經文</button>
+<button data-action="menu" title="場景、設定與說明（G）">場景／設定</button>
+<button data-action="notes" title="編輯講者提綱（N）">提綱</button>
+<button data-action="mute" id="mute-button" title="音效（M）；預設靜音">音效關</button>
+<button data-action="fullscreen" title="全螢幕（F）">⛶</button>
+</nav>
+<div id="notice" role="status" aria-live="polite"></div>
+<div id="large-cursor" aria-hidden="true"><svg viewBox="0 0 80 96"><path d="M8 5L8 76L27 61L41 89L55 82L41 54L66 53Z" fill="#fffdf6" stroke="#31473e" stroke-width="6" stroke-linejoin="round"/></svg></div>
+<dialog id="menu-dialog" aria-labelledby="menu-title"><div class="dialog-head"><h2 id="menu-title">講者控制台</h2><button data-action="close" aria-label="關閉">✕</button></div><p class="muted">這個面板會出現在投影上；設定完請關閉。按 H 隱藏／固定底部控制列。</p><div id="scene-list"></div><div class="settings"><label>游標大小 <input id="cursor-size" type="range" min="48" max="128" step="8"><output id="cursor-value">72 px</output></label><label><input id="reduce-motion" type="checkbox">減少動態（短動畫直接顯示結果）</label><label><input id="dock-pin" type="checkbox">固定顯示控制列</label></div><p class="shortcuts">→ / Space 下一步　← 返回　F 全螢幕　M 靜音<br>G 場景　N 提綱　E 經文　P 暫停動畫　R 重播本幕　H 控制列</p><div class="dialog-actions"><button data-action="replay">重播本幕</button><button data-action="skip-search">跳至等待畫面</button><button data-action="reset" class="danger">重新開始整場</button></div><p class="muted" id="timer-readout"></p></dialog>
+<dialog id="notes-dialog" aria-labelledby="notes-title"><div class="dialog-head"><h2 id="notes-title">講者提綱</h2><button data-action="close" aria-label="關閉">✕</button></div><p class="muted">可直接編輯。儲存在此瀏覽器；請匯出備份。B、C 與禱告保留提綱，等待你的正式講稿。</p><h3 id="notes-scene"></h3><textarea id="notes-editor" rows="13" aria-label="目前場景講者提綱"></textarea><div class="dialog-actions"><button data-action="export-notes">匯出全部提綱</button><button data-action="restore-note">還原本幕提綱</button><button data-action="close" class="primary">儲存並關閉</button></div></dialog>
+<noscript>請使用已啟用 JavaScript 的 Edge 或 Chrome 瀏覽器開啟此離線檔案。</noscript>
+<script>'use strict';
+// GitHub Pages edition: images and audio load from relative assets paths.
+const ASSETS = {"birds":"assets/images/birds.png","emotion":"assets/images/emotion.png","environment":"assets/images/environment.png","flock":"assets/images/flock.png","flockwalk":"assets/images/flockwalk.png","journey":"assets/images/journey.png","lamb":"assets/images/lamb.png","locations":"assets/images/locations.png","meadow":"assets/images/meadow.png","nativity":"assets/images/nativity.png","night":"assets/images/night.png","seek":"assets/images/seek.png","shepherd":"assets/images/shepherd.png","waiting":"data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw=="};
+const AUDIO = {"birds":"assets/audio/birds.ogg","flock":"assets/audio/flock.ogg","music":"assets/audio/music.ogg","sheep":"assets/audio/sheep.ogg","step":"assets/audio/step.ogg","stream":"assets/audio/stream.ogg","wolf":"assets/audio/wolf.ogg"};
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const SCENES = [
+ ['intro','開場','00:00'],['quiz','戲劇徵答','00:30'],['multiply','四隻到一百隻','04:00'],['meadow','草原上的羊','05:00'],['count','少了一隻','06:30'],['choice','牧羊人的選擇','08:00'],['map','一起去尋找','09:30'],['dual','兩個不同的世界','12:30'],['reunion','找回小羊','14:00'],['value','每一隻都重要','15:00'],['gospel','耶穌為我們而來','17:00'],['waiting','等待與被記得','20:30'],['closing','總結與禱告','23:00']
+].map(([id,title,time])=>({id,title,time}));
+const QUESTIONS = [
+ ['剛剛戲劇裡，黑色的小羊叫什麼名字？','小黑'],
+ ['小牧童叫什麼名字？','以利'],
+ ['小黑為什麼願意跟暗爪走？','他以為沒有人在乎他'],
+ ['以利為什麼要回去找小黑？','因為小黑是他的羊'],
+ ['大牧人會漏掉幾隻羊？','一隻都不會']
+];
+const VERSES = {
+ choice:{ref:'路加福音 15:3–4',text:'<sup>3</sup>耶穌就用比喻說：<br><sup>4</sup>你們中間誰有一百隻羊失去一隻，不把這九十九隻撇在曠野、去找那失去的羊，直到找著呢？'},
+ found:{ref:'路加福音 15:5–6',text:'<sup>5</sup>找著了，就歡歡喜喜的扛在肩上，回到家裡，<br><sup>6</sup>就請朋友鄰舍來，對他們說：我失去的羊已經找著了，你們和我一同歡喜罷！'},
+ joy:{ref:'路加福音 15:7',text:'<sup>7</sup>我告訴你們，一個罪人悔改，在天上也要這樣為他歡喜，較比為九十九個不用悔改的義人歡喜更大。'},
+ john:{ref:'約翰福音 3:16',text:'<sup>16</sup>「神愛世人，甚至將他的獨生子賜給他們，叫一切信他的，不至滅亡，反得永生。'}
+};
+const DEFAULT_NOTES = {
+ intro:'【00:00–00:30｜承接戲劇】\n謝謝剛才演出的同工。先邀孩子回想《羔羊之夜》，準備有獎徵答。\n不在開場再次解釋寓意，不提早展開 ABC 信息。\n按「開始故事」進入徵答；下一步由主領手動操作。',
+ quiz:'【00:30–04:00｜有獎徵答】\n採用你指定的五題，紅線刪除的狼名與馬槽線索題不使用。用「略過這題」或「直接到最後一題」調節時間；最後一題是「大牧人會漏掉幾隻羊？」。\n答案：小黑／以利／他以為沒有人在乎他／因為小黑是他的羊／一隻都不會。\n先聽回答，再按下一步揭曉；再次按下一步換題。禮物由主領手動發放。\n最後一題依戲劇回顧回答「一隻都不會」，後續故事再展開信息。',
+ multiply:'【04:00–05:00｜四隻→十隻→五十隻→一百隻】\n先承接：「剛才戲劇裡，以利帶著四隻羊。」不再把四隻設成徵答題。\n「四隻羊，少了一隻，牧羊人很容易就會發現。可是，如果不是四隻羊呢？如果是十隻？五十隻？如果是一百隻羊呢？如果這麼多羊裡，只少了一隻，牧羊人還會發現嗎？」\n「現在，我要跟你們講另一個關於羊與耶穌的故事。這個故事，是耶穌親自說的。」\n每次按下一步只增加到下一個羊數，讓孩子有觀察時間。',
+ meadow:'【05:00–06:30｜小羊離開，孩子先發現】\n「從前有一個牧羊人，他有整整一百隻羊。每天早上，他都會帶著小羊們來到這片草原。」\n「有的小羊喜歡吃草，有的小羊喜歡睡覺，還有的小羊喜歡跑來跑去。」\n說到花、大樹與蝴蝶時，按下一步觸發紅圍巾小羊離開；繼續面向孩子說話，讓他們看畫面。\n「等到太陽下山，牠們就會跟著牧羊人一起回家。一百隻羊一起出去，一百隻羊一起回家。」\n孩子喊羊離開時，先假裝沒聽清楚，再問「有嗎？這裡不是有好多羊嗎？」最後邀請一起數。\n若沒有反應，提示「剛剛是不是有一隻羊到別處了？」\n紅圍巾、蝴蝶與離開路線為故事演繹，不是經文原文。',
+ count:'【06:30–08:00｜數到 99】\n按下一步開始數羊；前段較快，90 起放慢，停在 99。動畫中再按下一步可直接完成。\n「第一百隻呢？」先讓孩子發現，再使用「再數一次」。\n重數仍然只有九十九隻，不會在草原找到走失小羊。\n牧羊人是關心、焦急，並沒有故意忽略羊。',
+ choice:'【08:00–09:30｜牧羊人的選擇】\n讀三個選項，邀孩子舉手或喊答，不需要計票。\n點選後先追問：「天快黑了，還有九十九隻，為什麼要去找？」\n所有選項都會回到耶穌所說的尋找情節，不設另一種結局。\n下一步顯示路加福音 15:3–4（和合本）；再下一步關閉，接著進入搜尋地圖。',
+ map:'【09:30–12:30｜互動尋找】\n依孩子喊答選地點，實際選兩三處即可。\n草原：其他羊的腳印。小河：只有流水聲。森林：白色物體是石頭。山丘：發現小小腳印。大樹：發現圍巾線索。\n每次可以問：「繼續找，還是回家？」畫面的「回家」也會引導牧羊人繼續尋找。\n按下一步或「走近大樹」會先進入等待雙畫面，不會略過等待直接重逢。\n地點、足跡、石頭與圍巾都是演繹，不能當作聖經原文。',
+ dual:'【12:30–14:00｜安靜觀察】\n先讓孩子看一會兒。左側小羊安靜等待；右側牧羊人仍然尋找。\n提問：「小羊看得到牧羊人嗎？」「牧羊人有沒有忘記牠？」「小羊等待的時候，牧羊人正在做什麼？」\n這裡先留下情感伏筆，不提前講完 C 的應用。\n下一步只顯示提問，再下一步才進入重逢。沒有自動翻頁。',
+ reunion:'【14:00–15:00｜找回小羊】\n下一步觸發牧羊人走近小羊，計數 99→100；邀全場歡呼。\n依序下一步：路加福音 15:5–6／關閉／路加福音 15:7／關閉。\n強調悔改與天上的喜樂，接到「每一個人都重要」。\n這裡的抱羊圖像是故事呈現；經文原文明說扛在肩上，讀經時依原文說明。',
+ value:'【15:00–17:00｜A：每一個人都重要】\n10×10 的一百隻羊；按下一步使一隻消失，顯示 99/100。\n「九十九隻羊，算不算很多？如果考試考九十九分，是不是很高？那牧羊人為什麼還要找那一隻羊？」\n再下一步讓其他羊淡出，聚焦紅圍巾小羊。\n「九十九分很棒，但羊不是分數。不管有多少隻羊，每一隻都重要。」\n生活應用提綱：最後才被選到／說話沒被注意／覺得別人更厲害。不要要求孩子公開分享。\n最後下一步顯示核心句：在天父眼中，每一個人都很重要。\n轉場：「耶穌只是在教我們照顧小羊嗎？聖誕節，就是天父主動尋找我們的故事。」',
+ gospel:'【17:00–20:30｜B：耶穌為我們而來｜等候你的正式講稿】\n畫面只有輕微呼吸與慢鏡頭，經文出現時鏡頭停穩，無音效。\n1. 提問：是小羊先找到牧羊人，還是牧羊人先找到小羊？\n2. 人的處境：人會犯錯、離開神，需要救主；迷失的羊只是比喻。\n3. 神的行動：天父主動差遣獨生子耶穌。\n4. 救恩：耶穌為我們的罪付上代價；祂的死亡與復活使相信祂的人能回到天父面前。\n5. 回應：信靠與悔改。\n下一步依序顯示提問、約翰福音3:16、關閉、核心句。\n核心句：耶穌來到世界，是為了尋找和拯救我們。\n【請在此貼上你的正式講稿】',
+ waiting:'【20:30–23:00｜C：等待不代表被遺忘｜等候你的正式講稿】\n畫面只有輕微呼吸與慢鏡頭，無音效。\n1. 回扣小黑的誤解與老灰長久等待應許。\n2. 生活應用：孤單、禱告沒有立即得到答案、擔心被排擠或沒被理解。\n3. 等待不是被遺忘，感受不到同在不代表天父不愛我們。\n4. 鼓勵禱告，也向家人、老師、教會可信任的大人求助。\n5. 不承諾事情一定立即或照期待解決，不要求孩子公開私事。\n下一步顯示：等待，不代表天父忘記了你。\n【請在此貼上你的正式講稿】',
+ closing:'【23:00–25:00｜總結與禱告｜等候你的正式講稿】\n安靜的草原；依序手動顯示 A、B、C 三句核心信息，再留下「一個也不漏掉」。\n下一步顯示安靜禱告提示，孩子可自願參與。\n禱告提綱：感謝天父看重每個人；感謝耶穌來尋找與拯救；願意信靠與悔改；在等待時求幫助與陪伴。\n不做公開分享或強迫回應。沒有自動結束畫面。\n【請在此貼上你的正式禱告】'
+};
+const LOCATIONS = {
+ meadow:{name:'草原',x:225,y:630,title:'是其他小羊的腳印',detail:'這裡有好多腳印，\n但沒有紅圍巾小羊。',icon:'tracks'},
+ river:{name:'小河',x:1020,y:620,title:'只有輕輕的流水聲',detail:'河邊沒有小羊，\n我們再找找看。',icon:'river'},
+ forest:{name:'森林',x:240,y:330,title:'白白的，是小羊嗎？',detail:'原來是一塊白色石頭！',icon:'rock'},
+ hill:{name:'山丘',x:1040,y:300,title:'有一串小小的腳印！',detail:'腳印往大樹的方向延伸。',icon:'tracks'},
+ tree:{name:'大樹旁',x:650,y:450,title:'樹旁有紅色圍巾的線索',detail:'我們慢慢走近，\n看看小羊在哪裡。',icon:'scarf'}
+};
+const HERD = Array.from({length:100},(_,id)=>({id,featured:id===99,x:120+(id%11)*112+((Math.floor(id/11)%2)*25),y:460+Math.floor(id/11)*38,size:72+Math.floor(id/11)*2}));
+function readSaved(key,fallback){try{const v=localStorage.getItem(key);return v?JSON.parse(v):fallback}catch{return fallback}}
+function save(key,value){try{localStorage.setItem(key,JSON.stringify(value))}catch{}}
+let settings={cursor:72,muted:true,reduced:matchMedia('(prefers-reduced-motion: reduce)').matches,pinned:false,...readSaved('sheep-settings-v1',{})};
+settings.cursor=Math.max(48,Math.min(128,Number(settings.cursor)||72));
+let notes=readSaved('sheep-notes-v1',{}),state=freshState(),history=[],busy=null,paused=false,noticeTimer,dockTimer,actionLock=-Infinity;
+let audio=null,soundNodes=[],sessionStart=Date.now();
+function freshState(scene='intro'){return {scene,step:0,q:0,revealed:false,count:0,choice:null,visited:[],location:null,verse:null,verseHidden:false}}
+function snapshot(){return JSON.parse(JSON.stringify(state))}
+function checkpoint(){history.push(snapshot());if(history.length>150)history.shift()}
+function transition(id){cancelAnimation();stopEffects();state=freshState(id);render()}
+function use(symbol,x,y,w,h=w*210/220,extra=''){return `<svg x="${x}" y="${y}" width="${w}" height="${h}" viewBox="0 0 ${symbol==='shepherd'?'280 460':symbol==='tree'?'360 500':symbol==='butterfly'?'100 80':'220 210'}" ${extra}><use href="#${symbol}"/></svg>`}
+function world(inner,night=false){return `<svg class="world" viewBox="0 0 1600 900" aria-hidden="true"><rect width="1600" height="900" fill="${night?'#687e99':'#cbdfe7'}"/>${night?'<circle cx="1390" cy="120" r="48" fill="#f5efd4"/><circle cx="1414" cy="102" r="44" fill="#687e99"/>':'<circle cx="1390" cy="125" r="65" fill="#eee0a9"/><path d="M120 145q-10-50 40-45q10-45 50-20q45-10 48 26q45-2 43 39zM1050 210q-10-40 30-38q10-30 40-15q40-10 48 24q40-2 39 29z" fill="#fcfaf3"/>'}<path d="M0 415Q260 260 560 400Q880 230 1180 380Q1420 270 1600 390V900H0Z" fill="${night?'#8fa5a1':'#b7c7b2'}"/><path d="M0 535Q380 355 800 515Q1240 335 1600 460V900H0Z" fill="${night?'#91a48e':'#afbf9e'}"/><path d="M0 655Q340 495 780 625Q1190 500 1600 610V900H0Z" fill="${night?'#a2b19b':'#c1cbaa'}"/>${inner}</svg>`}
+function tree(x=30,y=90,w=340){return use('tree',x,y,w,w*500/360,'class="paper-cut"')}
+function herd(n=100,grid=false,missing=false){return HERD.slice(0,n).filter(s=>!(missing&&s.featured)).map(s=>{
+ const x=grid?210+(s.id%10)*116:s.x,y=grid?245+Math.floor(s.id/10)*55:s.y,w=grid?77:s.size;
+ const symbol=s.featured?'red-sheep':grid?'sheep':s.id%7===0?'sleep-sheep':s.id%5===0?'graze-sheep':'sheep';
+ return `<g data-sheep-id="${s.id}" class="${grid?'':'sheep-bob'}">${use(symbol,x,y,w)}</g>`;
+}).join('')}
+function featured(x=1200,y=650,w=155,extra=''){return use('red-sheep',x,y,w,w*210/220,extra)}
+function countPosition(id,inside){return inside?{x:1045+(id%11)*41,y:490+Math.floor(id/11)*31,w:43}:{x:100+(id%11)*81,y:460+Math.floor(id/11)*37,w:68}}
+function countingHerd(inside){return HERD.slice(0,99).map(s=>{const p=countPosition(s.id,inside);return `<g data-sheep-id="${s.id}">${use('sheep',p.x,p.y,p.w)}</g>`}).join('')}
+function heading(text,cls=''){return `<h1 class="title ${cls}">${text}</h1>`}
+function caption(text){return `<div class="caption"><span class="paper-label">${text}</span></div>`}
+function confetti(){return `<div class="confetti">${Array.from({length:32},(_,i)=>`<i style="left:${(i*37)%100}%;background:${['#a9bc9b','#c5dbe2','#d6b974','#bb7a6b'][i%4]};animation-delay:${(i%8)*.06}s"></i>`).join('')}</div>`}
+function renderLegacy(){
+ const {scene,step}=state;let html='';$('#scene').className='';$('#stage').classList.toggle('paused',paused);
+ if(scene==='intro')html=world(tree(1050,20,400)+use('shepherd',1020,335,255,420)+featured(780,580,300))+`<div class="hero-copy"><div class="eyebrow">聖誕節・一起聽故事</div><h1>一個也<br>不漏掉</h1><p>從一群小羊，開始今天的故事。</p><button class="primary" data-action="start">開始故事 →</button></div>`;
+ if(scene==='quiz'){
+  html=world(tree(-110,330,280)+use('sheep',80,650,140)+use('black-sheep',1360,660,145))+`<div class="eyebrow" style="position:absolute;top:90px;width:100%;text-align:center">還記得剛才的故事嗎？</div><div class="quiz-question">${esc(QUESTIONS[state.q][0]).replace(/\n/g,'<br>')}</div>`;
+  html+=state.revealed?`<div class="quiz-answer">${QUESTIONS[state.q][1]}</div>`:`<button class="quiz-reveal" data-action="next">揭曉答案</button>`;
+  if(state.q<QUESTIONS.length-1)html+=`<button class="small-action" data-action="skip-question">略過這題 →</button><button class="small-action" style="bottom:35px;font-size:19px;background:transparent" data-action="last-question">直接到最後一題</button>`;
+ }
+ if(scene==='multiply'){
+  const n=[4,10,50,100][step];html=world(n<=10?HERD.slice(0,n).map((s,i)=>use(i===n-1?'red-sheep':'sheep',n===4?220+i*300:130+(i%5)*270,n===4?460:390+Math.floor(i/5)*220,n===4?210:155)).join(''):herd(n))+heading(step===3?'如果有一百隻羊呢？':'如果不是只有四隻羊呢？')+`<div class="counter">${n}<small>隻小羊</small></div>`;
+ }
+ if(scene==='meadow'){
+  $('#scene').className=settings.reduced?'':'ambient';html=world(tree(-75,40,335)+`<path d="M1340 395h190v125h-190z" fill="#c8b798"/><path d="M1320 405l115-85l115 85z" fill="#a38b71"/>`+herd(99)+use('shepherd',1290,350,200,330)+(step===0?`<g id="departing-sheep">${featured(1300,690,150)}</g><g id="butterfly">${use('butterfly',1430,595,65,52,'class="butterfly-flap"')}</g>`:''));
+ }
+ if(scene==='count'){
+  const done=step>=2;html=world(tree(-80,85,330)+`<path d="M1030 425h490v375h-490z" fill="#bcc6aa"/><path d="M1030 425h490M1030 490h490M1030 425v365M1520 425v365" stroke="#a18b71" stroke-width="14" fill="none"/>`+`<g opacity=".95">${countingHerd(done)}</g>`+use('shepherd',1290,270,190,310),true)+heading(done?'第一百隻呢？':'我們一起數數看')+`<div class="counter"><span id="count-number">${done?99:state.count}</span><small>隻小羊</small></div>`;
+  if(done)html+=`<button class="scene-button" data-action="recount" style="left:110px;top:190px;font-size:26px">再數一次</button>`;
+ }
+ if(scene==='choice'){
+  html=world(tree(-80,140,320),true)+heading('牧羊人會怎麼做？')+`<div class="choices">${['還有九十九隻，少一隻沒關係。','留在原地，等小羊自己回來。','出去尋找那隻小羊。'].map((t,i)=>`<button class="choice ${state.choice===i?'selected':''}" data-action="choose" data-value="${i}"><b>${'ABC'[i]}</b>${t}</button>`).join('')}</div>`;
+  if(state.choice!==null)html+=`<div class="feedback">天快黑了，還有九十九隻，<br>為什麼還要出去找？</div>`;
+ }
+ if(scene==='map'){
+  html=world(`<path d="M1200 300q-260 190-100 270t-300 330" fill="none" stroke="#bdd5d9" stroke-width="75"/>${tree(115,90,280)}${tree(320,110,200)}${tree(650,195,260)}<path d="M920 375l180-190l175 190z" fill="#a0b299"/><path d="M1060 227l40-42l42 44z" fill="#f3f1e6"/>`)+heading('我們去哪裡找小羊？')+Object.entries(LOCATIONS).map(([id,l])=>`<button class="map-location ${state.visited.includes(id)?'visited':''}" style="left:${l.x}px;top:${l.y}px" data-action="location" data-value="${id}">${l.name}${state.visited.includes(id)?' ✓':''}</button>`).join('');
+  if(state.location){const l=LOCATIONS[state.location];html+=`<div class="location-result"><h2>${l.title}</h2><svg width="230" height="140" viewBox="0 0 230 140" aria-hidden="true">${locationIcon(l.icon)}</svg><p>${l.detail.replace(/\n/g,'<br>')}</p><button class="primary" data-action="continue-search">${state.location==='tree'?'走近大樹':'繼續找'}</button>${state.location==='tree'?'':`<button data-action="go-home">回家？</button>`}</div>`}
+ }
+ if(scene==='dual'){
+  html=`<div class="dual-panel dual-left"><svg class="world" viewBox="0 0 800 900" aria-hidden="true"><rect width="800" height="900" fill="#687e99"/><circle cx="640" cy="110" r="39" fill="#f0e8c9"/><path d="M0 650Q400 450 800 600V900H0" fill="#a4b59c"/>${tree(-110,80,420)}${featured(235,510,280)}</svg><div class="dual-label">小羊在等待</div></div><div class="dual-panel dual-right"><svg class="world" viewBox="0 0 800 900" aria-hidden="true"><rect width="800" height="900" fill="#71869b"/><path d="M0 540Q330 330 800 520V900H0" fill="#9aaa97"/><path d="M0 720Q400 550 800 650V900H0" fill="#acb89f"/><path d="M50 900q300-200 580-270" stroke="#d9d4bf" stroke-width="90" fill="none"/>${use('shepherd',330,335,240,395)}</svg><div class="dual-label">牧羊人仍在尋找</div></div>`;
+  if(step===1)html+=`<div class="message-box centered night" style="font-size:42px">小羊看不到牧羊人，<br>牧羊人有沒有忘記牠？</div>`;
+ }
+ if(scene==='reunion'){
+  const found=step>=1;html=world(tree(10,60,380)+`<g id="reunion-shepherd">${use('shepherd',found?750:1140,310,245,403)}</g>`+(found?featured(700,395,170):featured(640,620,245)),true)+`<div class="counter">${found?'100':'99'}<small>隻小羊</small></div>`;
+  if(found)html+=heading('找到你了！','quiet');
+ }
+ if(scene==='value'){
+  html=world('');if(step<2)html+=`<svg class="world" viewBox="0 0 1600 900" aria-hidden="true">${herd(100,true,step===1)}</svg>`+heading('少一隻，真的有關係嗎？')+`<div class="counter" style="font-size:49px;right:75px;top:110px;min-width:170px">${step===1?'99':'100'}<span style="font-size:30px"> / 100</span></div>`;
+  else html+=`<svg class="world" viewBox="0 0 1600 900" aria-hidden="true">${featured(575,300,450)}</svg>`+(step===3?`<div class="message-box centered" style="font-size:49px">在天父眼中，每一個人都很重要。</div>`:'');
+ }
+ if(scene==='gospel'){
+  html=`<img class="static-art" src="${ASSETS.nativity}" alt="星空下的伯利恆，馬槽中的嬰孩與家人、小羊">`;
+  if(step===1)html+=`<div class="gospel-ask">是小羊先找到牧羊人，<br>還是牧羊人先找到小羊？</div>`;
+  if(step===4)html+=`<div class="message-box night" style="width:760px">耶穌來到世界，<br>是為了尋找和拯救我們。</div>`;
+ }
+ if(scene==='waiting')html=`<img class="static-art" src="${ASSETS.waiting}" alt="小羊在樹旁安靜等待，遠方牧羊人仍在尋找">`+(step===1?`<div class="message-box night" style="left:460px;top:130px;max-width:950px;font-size:48px">等待，不代表天父忘記了你。</div>`:'');
+ if(scene==='closing'){
+  html=world(tree(-60,50,360)+herd(28)+use('shepherd',1160,370,220,362)+featured(975,630,220));
+  if(step>0&&step<4)html+=`<div class="summary-lines">${['在天父眼中，每一個人都很重要。','耶穌來到世界，是為了尋找和拯救我們。','等待，不代表天父忘記了你。'].slice(0,step).map(t=>`<div class="summary-line">${t}</div>`).join('')}</div>`;
+  if(step>=4)html+=`<div class="summary-title">一個也不漏掉</div>`;
+  if(step===5)html+=`<div class="prayer-label">讓我們安靜一下，<br>你可以在心裡向天父禱告。</div>`;
+ }
+ $('#scene').innerHTML=html;renderVerse();updateDock();syncSettings();
+ if($('#notes-dialog').open)updateNotes();
+}
+function locationIcon(type){
+ if(type==='rock')return '<path d="M20 125l25-80l70-25l78 28l24 77z" fill="#eeeadd"/><path d="M45 45l70-25l-15 103H20z" fill="#fcf9ee"/>';
+ if(type==='river')return '<path d="M10 40q40-25 70 0t70 0t70 0M10 80q40-25 70 0t70 0t70 0M10 120q40-25 70 0t70 0t70 0" stroke="#a7c6cd" stroke-width="13" fill="none"/>';
+ if(type==='scarf')return '<path d="M25 40q80 40 170-10l10 30q-85 53-190 10zM160 65l-8 65l35 5l-4-78" fill="#b9695d"/>';
+ return '<g fill="#9a866c"><ellipse cx="45" cy="100" rx="10" ry="15"/><ellipse cx="70" cy="76" rx="10" ry="15"/><ellipse cx="112" cy="82" rx="10" ry="15"/><ellipse cx="140" cy="56" rx="10" ry="15"/><ellipse cx="180" cy="40" rx="10" ry="15"/><ellipse cx="203" cy="18" rx="10" ry="15"/></g>';
+}
+function verseKey(){if(state.scene==='choice')return 'choice';if(state.scene==='reunion')return state.step>=4?'joy':'found';if(state.scene==='gospel')return 'john';return null}
+function renderVerse(){const layer=$('#verse-layer'),v=state.verse&&!state.verseHidden?VERSES[state.verse]:null;layer.hidden=!v;layer.innerHTML=v?`<section class="verse-paper" aria-label="聖經經文"><p class="verse-reference">${v.ref} · 和合本（繁體）</p><p class="verse-text">${v.text}</p><button data-action="hide-verse">關閉經文（E）</button></section>`:''}
+function setVerse(key){state.verse=key;state.verseHidden=false}
+function defaultNextLabel(){
+ if(filmNextLabel())return busy?'完成這段表演 →':filmNextLabel();
+ const {scene,step}=state;
+ if(busy)return '完成這段動畫 →';
+ if(scene==='intro')return '開始故事 →';
+ if(scene==='quiz')return state.revealed?(state.q===QUESTIONS.length-1?'進入羊群 →':'下一題 →'):'揭曉答案 →';
+ if(scene==='multiply')return step===3?'走進草原 →':`增加到 ${[10,50,100][step]} 隻 →`;
+ if(scene==='meadow')return step?'跟牧羊人數羊 →':'小羊追蝴蝶 →';
+ if(scene==='count')return step>=2?'牧羊人的選擇 →':'開始數羊 →';
+ if(scene==='choice')return step===0?'聽聽耶穌怎麼說 →':step===1?'關閉經文 →':'出去尋找 →';
+ if(scene==='map')return '先看看小羊 →';
+ if(scene==='dual')return step?'迎接重逢 →':'一起想一想 →';
+ if(scene==='reunion')return ['找到小羊 →','讀經文 15:5–6 →','關閉經文 →','讀經文 15:7 →','關閉經文 →','每一隻都重要 →'][step];
+ if(scene==='value')return ['少了一隻 →','看看那一隻 →','顯示核心句 →','聖誕節的故事 →'][step];
+ if(scene==='gospel')return ['先問一個問題 →','讀約翰福音 3:16 →','關閉經文 →','顯示核心句 →','在等待的時候 →'][step];
+ if(scene==='waiting')return step?'總結與禱告 →':'顯示核心句 →';
+ return ['回想第一句 →','回想第二句 →','回想第三句 →','一個也不漏掉 →','安靜禱告 →','留在禱告畫面'][step];
+}
+function updateDock(){const s=SCENES.find(s=>s.id===state.scene);$('#scene-label').textContent=s.title;$('#next-button').textContent=defaultNextLabel();$('#next-button').disabled=state.scene==='closing'&&state.step===5;$('#pause-button').disabled=!busy&&!habitatHasMotion();$('#pause-button').textContent=paused?'繼續':'暫停';$('#mute-button').textContent=settings.muted?'音效關':'音效開'}
+function legacyNext(){
+ if(busy){busy.finish();return}
+ if(state.scene==='closing'&&state.step===5)return;
+ checkpoint();const {scene,step}=state;
+ if(scene==='intro'){transition('quiz');return}
+ if(scene==='quiz'){if(!state.revealed){state.revealed=true;render();celebrate();return}if(state.q<QUESTIONS.length-1){state.q++;state.revealed=false}else{transition('multiply');return}}
+ if(scene==='multiply'){if(step<3)state.step++;else{transition('meadow');return}}
+ if(scene==='meadow'){advanceMeadow();return}
+ if(scene==='count'){if(step<2){countSheep();return}else{transition('choice');return}}
+ if(scene==='choice'){if(step===0){state.step=1;setVerse('choice')}else if(step===1){state.step=2;state.verse=null}else{transition('map');return}}
+ if(scene==='map'){transition('dual');return}
+ if(scene==='dual'){if(step===0)state.step=1;else{transition('reunion');return}}
+ if(scene==='reunion'){
+  if(step===0){reunite();return}
+  if(step===1){state.step=2;setVerse('found')}else if(step===2){state.step=3;state.verse=null}else if(step===3){state.step=4;setVerse('joy')}else if(step===4){state.step=5;state.verse=null}else{transition('value');return}
+ }
+ if(scene==='value'){if(step<3)state.step++;else{transition('gospel');return}}
+ if(scene==='gospel'){
+  if(step===0)state.step=1;else if(step===1){state.step=2;setVerse('john')}else if(step===2){state.step=3;state.verse=null}else if(step===3)state.step=4;else{transition('waiting');return}
+ }
+ if(scene==='waiting'){if(step===0)state.step=1;else{transition('closing');return}}
+ if(scene==='closing')state.step++;
+ render();
+}
+function animate(duration,update,done){
+ cancelAnimation();if(settings.reduced){update(1);done();return}
+ let elapsed=0,last=performance.now(),id;
+ function tick(now){if(!busy)return;if(!paused){elapsed+=Math.min(now-last,250);update(Math.min(elapsed/duration,1))}last=now;if(elapsed>=duration){busy=null;paused=false;done();updateDock()}else id=requestAnimationFrame(tick)}
+ busy={finish(){cancelAnimationFrame(id);busy=null;paused=false;update(1);done();updateDock()},cancel(){cancelAnimationFrame(id)}};
+ id=requestAnimationFrame(tick);updateDock();
+}
+function cancelAnimation(){if(busy)busy.cancel();busy=null;paused=false;$('#stage').classList.remove('paused')}
+function depart(){
+ render();const sheep=$('#departing-sheep'),butterfly=$('#butterfly');
+ animate(8200,p=>{const t=Math.max(0,(p-.14)/.86),x=t*430,y=Math.sin(t*9*Math.PI)*-16;sheep.setAttribute('transform',`translate(${x},${y}) rotate(${t<.1?-7:0},1370,750)`);butterfly.setAttribute('transform',`translate(${t*430},${Math.sin(t*8)*45})`)},()=>{state.step=1;render()});
+}
+function countSheep(){
+ state.step=1;state.count=0;render();const label=$('#count-number'),all=[...$('#scene').querySelectorAll('[data-sheep-id]')];all.forEach(e=>e.style.opacity='.25');
+ animate(10700,p=>{const ms=p*10700,n=ms<4000?Math.floor(ms/4000*89):Math.min(99,89+Math.floor((ms-4000)/670)+1);state.count=n;label.textContent=n;all.forEach((e,i)=>{e.style.opacity=i<n?'1':'.25';const pos=countPosition(i,i<n),svg=e.querySelector('svg');svg.setAttribute('x',pos.x);svg.setAttribute('y',pos.y);svg.setAttribute('width',pos.w);svg.setAttribute('height',pos.w*210/220)})},()=>{state.count=99;state.step=2;render()});
+}
+function reunite(){
+ render();const man=$('#reunion-shepherd');animate(3400,p=>{const t=1-Math.pow(1-p,3);man.setAttribute('transform',`translate(${-390*t},${-Math.sin(p*Math.PI*6)*4})`)},()=>{state.step=1;render();celebrate()});
+}
+function celebrate(){if(settings.reduced||['gospel','waiting','closing'].includes(state.scene))return;$('#scene').insertAdjacentHTML('beforeend',confetti());setTimeout(()=>$('#scene .confetti')?.remove(),3500);playTone()}
+function stopSound(){soundNodes.forEach(n=>{try{n.stop()}catch{}});soundNodes=[]}
+function playTone(river=false){
+ if(settings.muted||['gospel','waiting','closing'].includes(state.scene))return;
+ try{audio??=new (window.AudioContext||window.webkitAudioContext)();audio.resume();[523.25,659.25,783.99].forEach((freq,i)=>{const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime+i*.09;o.type='sine';o.frequency.value=river?freq/2:freq;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.025,t+.025);g.gain.exponentialRampToValueAtTime(.0001,t+.4);o.connect(g).connect(audio.destination);o.start(t);o.stop(t+.45);soundNodes.push(o)})}catch{notice('這個瀏覽器沒有啟用音效；故事可繼續。')}
+}
+function notice(text){$('#notice').textContent=text;$('#notice').classList.add('visible');clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>$('#notice').classList.remove('visible'),2300)}
+function showDock(){clearTimeout(dockTimer);$('#dock').classList.add('shown');dockTimer=setTimeout(()=>$('#dock').classList.remove('shown'),3200)}
+function syncSettings(){
+ document.documentElement.style.setProperty('--cursor-size',settings.cursor+'px');document.body.classList.toggle('reduce-motion',settings.reduced);$('#dock').classList.toggle('pinned',settings.pinned);$('#cursor-size').value=settings.cursor;$('#cursor-value').textContent=settings.cursor+' px';$('#reduce-motion').checked=settings.reduced;$('#dock-pin').checked=settings.pinned;
+}
+function showMenu(){stopSound();$('#scene-list').innerHTML=SCENES.map(s=>`<button class="${state.scene===s.id?'active':''}" data-action="jump" data-value="${s.id}">${s.time} · ${s.title}</button>`).join('');$('#timer-readout').textContent=`本次開啟經過 ${Math.floor((Date.now()-sessionStart)/60000)} 分鐘。時間只供排練參考，不會自動換幕。`;$('#menu-dialog').showModal()}
+function updateNotes(){const s=SCENES.find(s=>s.id===state.scene);$('#notes-scene').textContent=`${s.time} · ${s.title}`;$('#notes-editor').value=typeof notes[state.scene]==='string'?notes[state.scene]:DEFAULT_NOTES[state.scene]}
+function closeDialogs(){document.querySelectorAll('dialog[open]').forEach(d=>d.close())}
+function download(name,content,type='text/plain;charset=utf-8'){const url=URL.createObjectURL(new Blob(['\ufeff',content],{type})),a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500)}
+async function fullscreen(){try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{notice('可按瀏覽器 F11 進入全螢幕。')}}
+function legacyAction(name,value){
+ if(['next','start'].includes(name)){const now=performance.now();if(now-actionLock<420)return;actionLock=now}
+ if(name==='next'){next();return}
+ if(name==='start'){fullscreen();next();return}
+ if(name==='back'){cancelAnimation();stopSound();if(history.length){state=history.pop();render()}else notice('已經是最前面的畫面。');return}
+ if(name==='pause'){if(busy||habitatHasMotion()){paused=!paused;$('#stage').classList.toggle('paused',paused);updateDock()}return}
+ if(name==='verse'){const key=verseKey();if(!key){notice('這一幕沒有經文；在故事對應場景可開啟。');return}checkpoint();if(state.verse===key&&!state.verseHidden)state.verseHidden=true;else setVerse(key);renderVerse();return}
+ if(name==='hide-verse'){checkpoint();state.verseHidden=true;renderVerse();return}
+ if(name==='menu'){showMenu();return}
+ if(name==='notes'){stopSound();updateNotes();$('#notes-dialog').showModal();return}
+ if(name==='close'){closeDialogs();return}
+ if(name==='fullscreen'){fullscreen();return}
+ if(name==='mute'){settings.muted=!settings.muted;if(settings.muted)stopSound();else playTone();save('sheep-settings-v1',settings);updateDock();return}
+ if(name==='jump'){if(!SCENES.some(s=>s.id===value))return;checkpoint();closeDialogs();transition(value);return}
+ if(name==='replay'){checkpoint();closeDialogs();transition(state.scene);return}
+ if(name==='skip-search'){checkpoint();closeDialogs();transition('dual');return}
+ if(name==='reset'){if(!confirm('要回到開場並重新開始整場嗎？你的講者提綱與設定會保留。'))return;closeDialogs();history=[];sessionStart=Date.now();transition('intro');return}
+ if(name==='skip-question'&&state.scene==='quiz'&&state.q<QUESTIONS.length-1){checkpoint();state.q++;state.revealed=false;render();return}
+ if(name==='last-question'&&state.scene==='quiz'){checkpoint();state.q=QUESTIONS.length-1;state.revealed=false;render();return}
+ if(name==='choose'&&state.scene==='choice'){checkpoint();state.choice=Number(value);render();return}
+ if(name==='location'&&state.scene==='map'&&LOCATIONS[value]){visitLocation(value);return}
+ if(name==='continue-search'&&state.scene==='map'){cancelAnimation();checkpoint();if(state.location==='tree'){transition('dual');return}state.location=null;render();return}
+ if(name==='go-home'&&state.scene==='map'){cancelAnimation();notice('還有一隻小羊沒有回家，牧羊人決定繼續找。');checkpoint();state.location=null;render();return}
+ if(name==='recount'&&state.scene==='count'){checkpoint();countSheep();return}
+ if(name==='export-notes'){download('一個也不漏掉_講者提綱.md','# 一個也不漏掉｜講者提綱\n\n'+SCENES.map(s=>`## ${s.title}\n\n${typeof notes[s.id]==='string'?notes[s.id]:DEFAULT_NOTES[s.id]}`).join('\n\n'));return}
+ if(name==='restore-note'){if(confirm('還原本幕的原始提綱？目前這一幕的自訂文字會被替換。')){delete notes[state.scene];save('sheep-notes-v1',notes);updateNotes()}return}
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-action]');if(b&&!b.disabled)action(b.dataset.action,b.dataset.value)});
+document.addEventListener('keydown',e=>{
+ if(e.repeat||e.ctrlKey||e.metaKey||e.altKey||e.target.closest('input,textarea,select,[contenteditable]'))return;
+ if(document.querySelector('dialog[open]'))return;
+ if(e.target.closest('button')&&[' ','Enter'].includes(e.key))return;
+ const key=e.key.toLowerCase(),map={'arrowright':'next',' ':'next','arrowleft':'back',f:'fullscreen',m:'mute',g:'menu',n:'notes',e:'verse',p:'pause',r:'replay'};
+ if(key==='h'){e.preventDefault();document.activeElement?.blur();$('#dock').classList.remove('shown');settings.pinned=!settings.pinned;save('sheep-settings-v1',settings);syncSettings();return}
+ if(map[key]){e.preventDefault();action(map[key])}
+});
+$('#notes-editor').addEventListener('input',e=>{notes[state.scene]=e.target.value;save('sheep-notes-v1',notes)});
+$('#cursor-size').addEventListener('input',e=>{settings.cursor=Number(e.target.value);syncSettings();save('sheep-settings-v1',settings)});
+$('#reduce-motion').addEventListener('change',e=>{settings.reduced=e.target.checked;if(settings.reduced&&busy)busy.finish();syncSettings();save('sheep-settings-v1',settings)});
+$('#dock-pin').addEventListener('change',e=>{settings.pinned=e.target.checked;syncSettings();save('sheep-settings-v1',settings)});
+document.addEventListener('pointermove',e=>{
+ if(e.pointerType==='touch')return;const c=$('#large-cursor');c.style.left=e.clientX+'px';c.style.top=e.clientY+'px';document.body.classList.add('cursor-ready');
+ if(e.clientY>innerHeight-90)showDock();
+},{passive:true});
+document.documentElement.addEventListener('pointerleave',()=>document.body.classList.remove('cursor-ready'));
+document.addEventListener('pointerdown',e=>{if(e.pointerType!=='touch'){const c=$('#large-cursor');c.style.left=e.clientX+'px';c.style.top=e.clientY+'px';document.body.classList.add('cursor-ready')}});
+$('#dock').addEventListener('pointerenter',showDock);$('#dock').addEventListener('pointermove',showDock);
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&busy){paused=true;$('#stage').classList.add('paused');updateDock()}});
+function resize(){const scale=Math.min(innerWidth/1600,innerHeight/900);$('#viewport').style.width=1600*scale+'px';$('#viewport').style.height=900*scale+'px';$('#stage').style.transform=`scale(${scale})`}
+window.addEventListener('resize',resize);resize();render();showDock();
+// Small read-only diagnostic surface for offline rehearsal checks.
+window.storyDiagnostics=()=>({state:snapshot(),sheepTotal:HERD.length,visibleSheep:document.querySelectorAll('[data-sheep-id]').length,busy:!!busy,paused,settings:{...settings},historyLength:history.length});
+
+// Raster character and camera direction layer. Approved artwork is never redrawn as icons.
+function spritePose(node,pose){if(!node)return;const kind=node.dataset.kind,cols=['flock','emotion','seek'].includes(kind)?2:3,rows=kind==='lamb'?3:2;const s=node.querySelector('.sprite');s.style.backgroundPosition=`${(pose%cols)/(cols-1)*100}% ${Math.floor(pose/cols)/(rows-1)*100}%`;node.dataset.pose=pose}
+function actor(kind,x,y,size,pose=0,id='',motion='breathe'){
+ const cols=['flock','emotion','seek'].includes(kind)?2:3,rows=kind==='lamb'?3:2;
+ return `<div ${id?`id="${id}"`:''} class="actor ${motion}" data-kind="${kind}" data-pose="${pose}" style="left:${x}px;top:${y}px;width:${size}px;height:${size}px;--delay:${-(x%13)/4}s"><div class="body-motion"><div class="sprite" style="background-image:var(--art-${kind});background-size:${cols*100}% ${rows*100}%;background-position:${pose%cols/(cols-1)*100}% ${Math.floor(pose/cols)/(rows-1)*100}%"></div></div></div>`
+}
+function rasterFlock(n=99,grid=false,inside=false){
+ const list=HERD.slice(0,n).map(s=>{let x,y,w;if(grid){x=195+s.id%10*119;y=235+Math.floor(s.id/10)*56;w=87}else if(inside){x=580+s.id%11*78;y=450+Math.floor(s.id/11)*35;w=62}else{x=110+s.id%14*78+Math.sin(s.id*2.4)*17;y=425+Math.floor(s.id/14)*45+Math.sin(s.id*1.7)*13;w=47+(y-425)*.1}return {...s,x,y,w}}).sort((a,b)=>a.y-b.y);
+ return list.map(s=>`<div data-sheep-id="${s.id}" class="flock-slot">${actor(s.featured?'lamb':'flock',s.x,s.y,s.w,s.featured?0:(s.id%7===0?2:s.id%5===0?1:s.id%3===0?3:0),'',s.id%7===0?'sleeping':s.id%5===0?'grazing':'breathe')}</div>`).join('')
+}
+function filmWorld(content='',night=false,location=null){let bg=`background-image:var(--art-${night?'night':'meadow'})`;if(location){const ix={river:0,forest:1,hill:2,tree:3}[location];if(ix!==undefined)bg=`background-image:var(--art-locations);background-size:200% 200%;background-position:${ix%2*100}% ${Math.floor(ix/2)*100}%`}
+ return `<div id="camera" class="camera"><div class="scene-bg" style="${bg}"></div><div class="cast">${content}</div><div class="foreground-leaves" aria-hidden="true"></div></div>`
+}
+function camera(x=0,y=0,scale=1){const c=$('#camera');if(c){x=Math.max(-1600*(scale-1),Math.min(0,x));y=Math.max(-900*(scale-1),Math.min(0,y));c.style.transform=`translate(${x}px,${y}px) scale(${scale})`;c.dataset.zoom=scale;const bg=c.querySelector('.scene-bg');if(bg)bg.style.transform=`translate(${-x*.03}px,${-y*.025}px) scale(1.04)`;const f=c.querySelector('.foreground-leaves');if(f)f.style.transform=`translateX(${x*.08}px)`}}
+function place(node,x,y){if(node){node.style.left=x+'px';node.style.top=y+'px'}}
+function butterflyHTML(x=1330,y=480){return `<div id="film-butterfly" style="position:absolute;left:${x}px;top:${y}px;width:70px;height:60px"><svg viewBox="0 0 100 80" class="butterfly-flap" style="width:100%;height:100%"><use href="#butterfly"/></svg></div>`}
+function renderCinema(){
+ stopHabitat();
+ if(!$('#raster-art-vars')){const style=document.createElement('style');style.id='raster-art-vars';style.textContent=':root{'+['lamb','flock','flockwalk','environment','birds','shepherd','meadow','night','locations','emotion','seek','journey'].map(k=>{const url=ASSETS[k];return `--art-${k}:url("${url}");`}).join('')+'}';document.head.append(style)}
+ renderLegacy();const scene=$('#scene'),{step}=state;
+ // Remove former geometric illustration layers, retaining semantic text and controls.
+ scene.querySelectorAll('svg.world').forEach(n=>n.remove());scene.classList.remove('ambient');
+ let art='';
+ if(state.scene==='intro')art=filmWorld(actor('shepherd',1060,295,490,0,'','breathe')+actor('lamb',850,535,290,0,'','breathe'));
+ if(state.scene==='quiz')art=filmWorld(actor('flock',30,650,200,0)+actor('lamb',1360,660,185,1));
+ if(state.scene==='multiply'){
+  const n=[4,10,50,100][step];art=filmWorld(n<=10?Array.from({length:n},(_,i)=>`<div data-sheep-id="${i}" class="flock-slot">${actor(i===n-1?'lamb':'flock',n===4?190+i*310:120+i%5*280,n===4?435:360+Math.floor(i/5)*245,n===4?245:190,i%3===0?2:0)}</div>`).join(''):rasterFlock(n));
+ }
+ if(state.scene==='meadow'){
+  art=filmWorld(rasterFlock(99)+actor('shepherd',1240,300,310,0,'film-shepherd')+(step<4?actor('lamb',1110+(step===3?140:0),590,205,step===0?0:step===1?1:2,'hero-lamb',step===3?'walk-sheep':'breathe')+butterflyHTML(step===3?1470:1310,step===1?510:535):''));scene.innerHTML='';
+ }
+ if(state.scene==='count'){
+  art=filmWorld(`<div class="sheepfold"><i></i><i></i><i></i></div>${step>=2?rasterFlock(99,false,true):rasterFlock(99)}${actor('shepherd',1250,215,320,step>=2?5:0,'film-shepherd')}`,true);
+ }
+ if(state.scene==='choice')art=filmWorld(actor('shepherd',20,425,350,5,'film-shepherd'),true);
+ if(state.scene==='map'){
+  if(state.location){const l=LOCATIONS[state.location];const result=scene.querySelector('.location-result');if(result&&!state.locationReady)result.hidden=true;
+   art=filmWorld(actor('shepherd',state.locationReady?400:1080,390,410,state.locationReady?3:1,'search-shepherd',state.locationReady?'breathe':'walk-man'),state.location==='tree',state.location);
+   scene.querySelectorAll('.map-location').forEach(n=>n.hidden=true);scene.querySelector('.title').textContent=l.name;
+   if(result&&state.locationReady)result.classList.add('search-reveal');
+  }else art=filmWorld(actor('shepherd',650,535,250,5));
+ }
+ if(state.scene==='dual'){
+  scene.innerHTML=`<div class="book-half left-half"><div class="half-bg" style="background-image:var(--art-night)"></div>${actor('lamb',125,420,420,6,'waiting-lamb','waiting-idle')}<p>小羊在等待</p></div><div class="book-half right-half"><div class="half-bg" style="background-image:var(--art-night)"></div>${actor('shepherd',240,320,430,1,'seeking-man','walk-man travel-loop')}<p>牧羊人仍在尋找</p></div>`+(step?'<div class="message-box centered night" style="font-size:41px">小羊看不到牧羊人，<br>牧羊人有沒有忘記牠？</div>':'');
+ }
+ if(state.scene==='reunion'){
+  art=filmWorld(step===0?actor('lamb',350,510,290,6,'found-lamb','waiting-idle')+actor('shepherd',1090,325,440,1,'finding-man','walk-man'):actor('shepherd',610,240,520,4,'carrying-man','breathe'),true);
+ }
+ if(state.scene==='value'){
+  art=filmWorld(step<2?rasterFlock(step===1?99:100,true):actor('lamb',530,265,540,0,'one-lamb','breathe'));
+ }
+ if(state.scene==='gospel'){
+  scene.classList.add('quiet-cinema');scene.querySelector('.static-art').classList.add('quiet-pan');
+ }
+ if(state.scene==='waiting'){
+  scene.innerHTML=filmWorld(actor('lamb',110,500,350,6,'waiting-lamb','waiting-idle')+actor('shepherd',1220,380,190,5,'distant-shepherd','breathe'),true)+(step?'<div class="message-box night" style="left:530px;top:140px;font-size:47px">等待，不代表天父忘記了你。</div>':'');
+  scene.classList.add('quiet-cinema');
+ }
+ if(state.scene==='closing')art=filmWorld(rasterFlock(24)+actor('shepherd',1110,335,390,4,'','breathe'));
+ if(art)scene.insertAdjacentHTML('afterbegin',art);
+ if(state.scene==='meadow'&&step===1)camera(-720,-340,1.5);
+ if(state.scene==='meadow'&&step===2)camera(-430,-180,1.3);
+ if(state.scene==='meadow'&&step===3)camera(-600,-230,1.4);
+ if(state.scene==='reunion'&&step>=1)camera(-160,-90,1.16);
+ if(state.scene==='count'&&step>=2)camera(-180,-50,1.12);
+ $('#stage').classList.toggle('reading',!!state.verse&&!state.verseHidden);
+ mountHabitat();
+ updateDock();
+}
+function filmNextLabel(){const s=state.scene,p=state.step;if(s==='meadow')return ['看看小羊在做什麼 →','牠發現蝴蝶了 →','小羊要去哪裡？ →','回頭看看草原 →','跟牧羊人數羊 →'][p];return null}
+function advanceMeadow(){
+ const p=state.step;if(p>=4){transition('count');return}
+ if(p===0){const hero=$('#hero-lamb');animate(4200,t=>{const e=t*t*(3-2*t);camera(-720*e,-340*e,1+.5*e);hero.style.transform=`rotate(${Math.sin(t*Math.PI)*-7}deg)`;if(t>.55)spritePose(hero,1)},()=>{state.step=1;render()});return}
+ if(p===1){const hero=$('#hero-lamb');animate(5000,t=>{hero.style.transform=`rotate(${Math.sin(t*Math.PI*3)*5}deg)`;const b=$('#film-butterfly');place(b,1310+Math.sin(t*5)*65,490+Math.cos(t*5)*35);if(t>.55)spritePose(hero,2)},()=>{state.step=2;render()});return}
+ if(p===2){const hero=$('#hero-lamb');hero.classList.add('walk-sheep');animate(6500,t=>{place(hero,1110+t*140,590-Math.sin(t*Math.PI*8)*8);camera(-430-t*170,-180-t*50,1.3+t*.1);const b=$('#film-butterfly');place(b,1310+t*160,490+Math.sin(t*10)*30);if(t>.3&&t<.45){hero.classList.remove('walk-sheep');spritePose(hero,1)}else hero.classList.add('walk-sheep')},()=>{state.step=3;render()});return}
+ if(p===3){const hero=$('#hero-lamb');animate(6500,t=>{place(hero,1250+t*620,590-Math.abs(Math.sin(t*Math.PI*9))*22);place($('#film-butterfly'),1470+t*600,480+Math.sin(t*12)*45);const e=Math.max(0,(t-.6)/.4);camera(-600*(1-e),-230*(1-e),1.4-.4*e)},()=>{state.step=4;render()})}
+}
+function countSheep(){
+ state.step=1;state.count=0;render();const label=$('#count-number'),all=[...$('#scene').querySelectorAll('[data-sheep-id]')];
+ animate(12500,t=>{const ms=t*12500,n=ms<4500?Math.floor(ms/4500*89):Math.min(99,90+Math.floor((ms-4500)/800));state.count=n;label.textContent=n;all.forEach(el=>{const id=+el.dataset.sheepId,a=el.querySelector('.actor');if(id<n){place(a,580+id%11*78,450+Math.floor(id/11)*35);a.style.width='62px';a.style.height='62px';a.classList.remove('counting-walk')}else if(id===n){const u=ms<4500?(ms/4500*89)%1:((ms-4500)/800)%1,bx=110+id%14*78+Math.sin(id*2.4)*17,by=425+Math.floor(id/14)*45+Math.sin(id*1.7)*13;place(a,bx+(580+id%11*78-bx)*u,by+(450+Math.floor(id/11)*35-by)*u);a.classList.add('counting-walk')}});camera(-120*t,-35*t,1+.08*t)},()=>{state.count=99;state.step=2;render()});
+}
+function reunite(){
+ render();const man=$('#finding-man'),lamb=$('#found-lamb');
+ animate(8500,t=>{let x=1090-Math.min(t/.6,1)*630;place(man,x,325);camera(-Math.sin(t*Math.PI)*200,-Math.sin(t*Math.PI)*90,1+Math.sin(t*Math.PI)*.18);if(t>.5){man.classList.remove('walk-man');spritePose(man,3);spritePose(lamb,7);lamb.style.transform=`translateY(${-Math.sin((t-.5)*Math.PI*4)*18}px)`}if(t>.8){spritePose(man,4);lamb.style.opacity='0'}},()=>{state.step=1;render();celebrate()});
+}
+function visitLocation(id){
+ if(!LOCATIONS[id]||state.scene!=='map')return;cancelAnimation();checkpoint();state.location=id;state.locationReady=false;if(!state.visited.includes(id))state.visited.push(id);render();const man=$('#search-shepherd');
+ animate(4800,t=>{place(man,1080-t*680,390-Math.sin(t*Math.PI*8)*4);camera(-80*t,-35*t,1+.06*t);if(t>.8){man.classList.remove('walk-man');spritePose(man,3)}},()=>{state.locationReady=true;render();if(id==='river')playTone(true)});
+}
+
+// A persistent habitat clock runs independently of the manual story timeline.
+// It never advances the story, alters the flock roster, or moves the red-scarf hero.
+function habitatHasMotion(){return !!window.habitat?.active&&!settings.reduced}
+function stopHabitat(){if(window.habitat){cancelAnimationFrame(window.habitat.raf);window.habitat.active=false}}
+function envPiece(pose,x,y,w,h,cls,delay=0){return `<div class="env-piece ${cls}" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;--wind-delay:${delay}s"><div class="env-texture" style="background-position:${pose%2*100}% ${Math.floor(pose/2)*100}%"></div></div>`}
+function environmentLayers(day,river=false,tree=false){
+ let back='<div class="habitat-sky" aria-hidden="true">';
+ if(day){back+=envPiece(1,500,25,370,220,'cloud cloud-near',-8)+envPiece(1,1060,0,400,240,'cloud cloud-far',-22)+envPiece(1,840,165,230,120,'cloud cloud-low',-12);if(tree)back+=envPiece(0,-100,-135,680,475,'tree-crown',-1)}
+ if(day)for(let i=0;i<3;i++)back+=`<div class="bird-track ${i===2?'bird-reverse':''}" style="top:${90+i*47}px;--bird-delay:${-9-i*2.4}s;--bird-duration:${29+i*5}s"><div class="bird-puppet" style="width:${61-i*7}px;height:${81-i*9}px"><div class="bird-sprite"></div></div></div>`;
+ back+='</div>';let front='<div class="habitat-ground" aria-hidden="true">';
+ for(let i=0;i<12;i++){const x=35+(i*149)%1540,y=i%3===0?780:705+(i*37)%110;front+=envPiece(i%4===0?2:3,x,y,85+i%3*32,95+i%4*13,i%4===0?'flower-sway':'grass-sway',-i*.7)}
+ if(tree)for(let i=0;i<7;i++)front+=`<i class="wind-leaf" style="left:${45+i*39}px;top:${170+i*16}px;--wind-delay:${-i*2.6}s;--leaf-x:${220+i*29}px;--leaf-y:${270+i*23}px"></i>`;
+ if(river)front+='<svg class="river-current" viewBox="0 0 1600 900"><path d="M1220 800q55-20 110-8M1360 680q50-14 95-7M1460 565q35-10 60-3"/></svg>';
+ return {back,front:front+'</div>'}
+}
+function mountHabitat(){
+ stopHabitat();const scene=state.scene,live=['intro','quiz','multiply','meadow','river','hill','gorge','homeward','count','choice','map','dual','reunion'].includes(scene);
+ const cameraNode=$('#camera'),day=['intro','quiz','multiply','meadow','value','closing'].includes(scene)||(scene==='map'&&state.location!=='tree');
+ if(cameraNode){
+  // The clean daytime plate has its crown and clouds restored as independent layers.
+  const clean=day&&!cameraNode.classList.contains('route-world')&&!(scene==='map'&&['river','forest','hill','tree'].includes(state.location));
+  const layers=environmentLayers(clean,scene==='river'||(scene==='map'&&!(state.routeSite||0)),clean);
+  cameraNode.querySelector('.cast').insertAdjacentHTML('beforebegin',layers.back);
+  cameraNode.insertAdjacentHTML('beforeend',layers.front);
+  cameraNode.classList.toggle('habitat-live',live);cameraNode.classList.toggle('habitat-rest',!live);
+ }
+ if(!live)return;
+ const old=window.habitat,clock=old?.clock||0;
+ const entries=['meadow','multiply'].includes(scene)?[...$('#scene').querySelectorAll('[data-sheep-id]')].filter(n=>n.querySelector('.actor')?.dataset.kind==='flock').map(n=>{
+  const id=+n.dataset.sheepId,a=n.querySelector('.actor');return {id,node:n,a,sprite:a.querySelector('.sprite'),period:23+(id%9)*2.3,offset:(id*7.73)%43,dx:(id%2?1:-1)*(20+(id*13)%29),dy:Math.sin(id*2.31)*12,lastMode:'',reactUntil:0}
+ }):[];
+ window.habitat={active:true,clock,entries,raf:0,last:performance.now(),lastPaint:0,scene};
+ const tick=now=>{
+  const h=window.habitat;if(!h?.active)return;const dt=Math.min((now-h.last)/1000,.1);h.last=now;
+  const halted=paused||settings.reduced||document.hidden||(!$('#verse-layer').hidden);
+  if(!halted){h.clock+=dt;if(now-h.lastPaint>70){h.lastPaint=now;entries.forEach(e=>paintSheepLife(e,h.clock));paintShepherdLife(h.clock)}}
+  h.raf=requestAnimationFrame(tick);
+ };window.habitat.raf=requestAnimationFrame(tick);
+}
+function paintSheepLife(e,time){
+ const act=window.storyActing?.get(e.id);if(act){e.lastMode='';e.node.dataset.activity='story';e.a.classList.toggle('habitat-walk',!!act.walk);e.a.style.transform=`translate(${act.x||0}px,${act.y||0}px) rotate(${act.tilt||0}deg)`;e.sprite.style.backgroundImage=act.walk?'var(--art-flockwalk)':'var(--art-flock)';e.sprite.style.backgroundSize=act.walk?'300% 200%':'200% 200%';e.sprite.style.backgroundPosition=act.walk?'0% 0%':`${(act.pose||0)%2*100}% ${Math.floor((act.pose||0)/2)*100}%`;e.sprite.style.transform=`scale(${act.sx||1},${act.sy||1})`;return}
+ const phase=((time+e.offset)%e.period)/e.period;let mode='look',u=0,dx=0,dy=0,pose=0,facing=1,tilt=0;
+ if(e.id%11===0){mode='sleep';pose=2;tilt=Math.sin(time*.75+e.id)*1.7;if(phase>.86){mode='look';pose=0}}
+ else if(phase<.16){mode='look';pose=phase<.08?0:3;tilt=Math.sin(phase/.16*Math.PI)*-3}
+ else if(phase<.35){mode='walk';u=(phase-.16)/.19;const ease=u*u*(3-2*u);dx=e.dx*ease;dy=e.dy*ease;facing=e.dx>0?1:-1}
+ else if(phase<.66){mode='graze';pose=1;dx=e.dx;dy=e.dy;tilt=Math.sin(time*2.2+e.id)*3}
+ else if(phase<.78){mode='social';pose=3;dx=e.dx;dy=e.dy;facing=e.id%2?1:-1;tilt=Math.sin((phase-.66)/.12*Math.PI*4)*4}
+ else if(phase<.96){mode='walk';u=(phase-.78)/.18;const ease=u*u*(3-2*u);dx=e.dx*(1-ease);dy=e.dy*(1-ease);facing=e.dx>0?-1:1}
+ else{mode='shake';pose=0;const v=(phase-.96)/.04;tilt=Math.sin(v*Math.PI*9)*4*Math.sin(v*Math.PI)}
+ // Small groups have a short shared play event: following, turning and little hops.
+ const member=e.id%14-6,playTime=(time+Math.floor(e.id/14)*4.1)%30;
+ if(member>=0&&member<=2&&playTime>4&&playTime<11){const p=(playTime-4)/7,v=Math.max(0,Math.min(1,(p-member*.065)/(.87)));mode='play';dx=Math.sin(v*Math.PI*2)*49;dy=-Math.abs(Math.sin(v*Math.PI*6))*13*Math.sin(v*Math.PI);facing=Math.cos(v*Math.PI*2)>0?1:-1;tilt=Math.sin(v*Math.PI*6)*2}
+ // Neighbour pairs occasionally look toward one another and nod together.
+ if(e.id%14===3||e.id%14===4){const shared=(time+Math.floor(e.id/14)*3.1)%28;if(shared>19&&shared<23){mode='social';pose=3;dx=0;dy=0;facing=e.id%14===3?-1:1;tilt=Math.sin((shared-19)*3)*5}}
+ if(time<e.reactUntil){mode='react';pose=0;const r=e.reactUntil-time;dy-=Math.sin(Math.min(r,1.5)/1.5*Math.PI)*14;tilt=Math.sin(r*9)*4}
+ e.a.style.transform=`translate(${dx.toFixed(2)}px,${dy.toFixed(2)}px) rotate(${tilt.toFixed(2)}deg)`;
+ e.a.style.setProperty('--life-facing',facing);
+ if(mode!==e.lastMode){e.a.classList.toggle('habitat-walk',mode==='walk'||mode==='play');e.a.classList.remove('breathe','grazing','sleeping');e.a.classList.add(mode==='sleep'?'sleeping':mode==='graze'?'grazing':'breathe');e.node.dataset.activity=mode;e.lastMode=mode}
+ if(mode==='walk'||mode==='play'){e.sprite.style.backgroundImage='var(--art-flockwalk)';e.sprite.style.backgroundSize='300% 200%';e.sprite.style.backgroundPosition='0% 0%';e.sprite.style.transform=`translateY(7%) scale(1.08) scaleX(${facing})`}
+ else{e.sprite.style.backgroundImage='var(--art-flock)';e.sprite.style.backgroundSize='200% 200%';e.sprite.style.backgroundPosition=`${pose%2*100}% ${Math.floor(pose/2)*100}%`;e.sprite.style.transform=`scaleX(${mode==='social'?facing:1})`}
+}
+function paintShepherdLife(time){
+ const man=$('#film-shepherd');if(!man||state.scene!=='meadow')return;
+ // The shepherd looks over the flock, never reacting to the departure beforehand.
+ const p=(time%26);spritePose(man,p>14&&p<20?5:0);man.style.transform=`rotate(${Math.sin(time*.38)*.6}deg)`;
+ if(state.step<2&&!busy){if(state.step===0)camera(-720+6*Math.sin(time/13),-340+3*Math.sin(time/17),1.5+.008*Math.sin(time/15));else{const z=1.025+.012*Math.sin(time/13);camera(-(z-1)*1600*.45,-(z-1)*900*.48,z)}const hero=$('#hero-lamb');if(hero)spritePose(hero,time%19>12?1:0)}
+}
+function habitatReact(target){const h=window.habitat;if(!h?.active||paused||settings.reduced)return;const e=h.entries.find(e=>e.node===target);if(e){e.reactUntil=h.clock+1.5;const x=parseFloat(e.a.style.left),y=parseFloat(e.a.style.top);const friend=h.entries.filter(f=>f!==e).sort((a,b)=>Math.hypot(parseFloat(a.a.style.left)-x,parseFloat(a.a.style.top)-y)-Math.hypot(parseFloat(b.a.style.left)-x,parseFloat(b.a.style.top)-y))[0];if(friend)friend.reactUntil=h.clock+1.1}}
+document.addEventListener('pointerdown',event=>{const sheep=event.target.closest('[data-sheep-id]');if(sheep)habitatReact(sheep)});
+document.addEventListener('visibilitychange',()=>{if(window.habitat)window.habitat.last=performance.now()});
+
+// Licensed acoustic instrumental bed; quiet recorded nature and animal accents. No voices.
+function natureState(){return window.nature??(window.nature={ctx:null,buffers:{},ready:null,loops:new Map(),shots:new Set(),sceneKey:'',lastBleat:0,volume:.55,error:null})}
+async function unlockNature(){const a=natureState();try{
+ if(!a.ctx){a.ctx=new (window.AudioContext||window.webkitAudioContext)();a.master=a.ctx.createGain();a.master.gain.value=1;a.master.connect(a.ctx.destination)}await a.ctx.resume();
+ if(!a.ready)a.ready=Promise.all(Object.entries(AUDIO).map(async([key,uri])=>{const response=await fetch(uri);if(!response.ok)throw new Error('Audio HTTP '+response.status);const b=await a.ctx.decodeAudioData(await response.arrayBuffer());let sum=0,peak=0,n=0;for(let ch=0;ch<b.numberOfChannels;ch++){const d=b.getChannelData(ch);for(let i=0;i<d.length;i+=16){sum+=d[i]*d[i];peak=Math.max(peak,Math.abs(d[i]));n++}}const gain=Math.min(4,.12/Math.max(.001,Math.sqrt(sum/n)),.85/Math.max(.001,peak));for(let ch=0;ch<b.numberOfChannels;ch++){const d=b.getChannelData(ch);for(let i=0;i<d.length;i++)d[i]*=gain}a.buffers[key]=b}));
+ await a.ready;a.loaded=true;refreshNature();return true;
+ }catch(e){a.error=String(e);notice('聲音載入失敗；可繼續操作並保持靜音。');return false}}
+function naturalCue(key,volume=.14,duration=null,rate=1,echo=false){
+ const a=natureState();if(settings.muted||paused||document.hidden||['gospel','waiting','closing','value'].includes(state.scene)||!a.ctx||!a.buffers[key])return;
+ const s=a.ctx.createBufferSource(),g=a.ctx.createGain();s.buffer=a.buffers[key];s.playbackRate.value=rate;
+ const now=a.ctx.currentTime,d=Math.min(duration??s.buffer.duration,s.buffer.duration/rate);g.gain.setValueAtTime(0,now);g.gain.linearRampToValueAtTime(volume*a.volume,now+.08);g.gain.setValueAtTime(volume*a.volume,now+Math.max(.09,d-.25));g.gain.linearRampToValueAtTime(0,now+d);s.connect(g).connect(a.master);
+ if(echo){const delay=a.ctx.createDelay(1),eg=a.ctx.createGain();delay.delayTime.value=.43;eg.gain.value=.26;g.connect(delay).connect(eg).connect(a.master)}
+ a.shots.add(s);s.onended=()=>a.shots.delete(s);s.start(now);s.stop(now+d+.04);
+}
+function natureLoop(key,volume){
+ const a=natureState();if(a.loops.has(key)){const loop=a.loops.get(key);if(loop.volume!==volume){loop.volume=volume;loop.g.gain.setTargetAtTime(volume*a.volume,a.ctx.currentTime,.65)}return}if(!a.buffers[key])return;const s=a.ctx.createBufferSource(),g=a.ctx.createGain();s.buffer=a.buffers[key];s.loop=true;g.gain.setValueAtTime(0,a.ctx.currentTime);g.gain.linearRampToValueAtTime(volume*a.volume,a.ctx.currentTime+1.4);s.connect(g).connect(a.master);const offset=key==='music'?(a.musicOffset||0)%s.buffer.duration:0;s.start(0,offset);a.loops.set(key,{s,g,volume,start:a.ctx.currentTime,offset});
+}
+function stopLoop(key){const a=natureState(),loop=a.loops.get(key);if(!loop)return;if(key==='music')a.musicOffset=(loop.offset+a.ctx.currentTime-loop.start)%loop.s.buffer.duration;try{loop.s.stop()}catch{}a.loops.delete(key)}
+function stopEffects(){const a=natureState();for(const key of [...a.loops.keys()])if(key!=='music')stopLoop(key);for(const s of a.shots){try{s.stop()}catch{}}a.shots.clear()}
+function stopSound(){const a=natureState();for(const key of [...a.loops.keys()])stopLoop(key);for(const s of a.shots){try{s.stop()}catch{}}a.shots.clear()}
+function playTone(){/* Musical feedback deliberately removed. */}
+function refreshNature(){
+ const a=natureState();if(!a.ctx||!a.loaded)return;
+ const key=state.scene+':'+(state.scene==='map'?(state.routeSite||0):'');
+ if(a.sceneKey!==key){stopEffects();a.sceneKey=key}
+ if(settings.muted||paused||document.hidden||!$('#verse-layer').hidden||['gospel','waiting','closing','value'].includes(state.scene)){stopSound();return}
+ natureLoop('music',['gorge','dual'].includes(state.scene)?.10:.24);
+ if(['intro','quiz','multiply','meadow','hill','homeward'].includes(state.scene))natureLoop('birds',.035);
+ if(state.scene==='river'||(state.scene==='map'&&!state.routeSite))natureLoop('stream',.07);
+ for(const [k,{s}] of a.loops)if((k==='birds'&&!['intro','quiz','multiply','meadow','hill','homeward'].includes(state.scene))||(k==='stream'&&!(state.scene==='river'||(state.scene==='map'&&!state.routeSite)))){s.stop();a.loops.delete(k)}
+}
+function naturalStep(volume=.075){naturalCue('step',volume,.22,.9)}
+function installNatureUI(){
+ if($('#nature-volume'))return;const d=$('#menu-dialog .settings');d.insertAdjacentHTML('beforeend','<label>音樂與音效音量 <input id="nature-volume" type="range" min="0" max="100" value="55"><button type="button" data-action="test-sound">試音</button></label><p class="music-credit">配樂：Carefree — Kevin MacLeod（incompetech.com）<br>CC BY 4.0；已轉為 Ogg、調整音量與循環播放。<br><a href="https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1400037" target="_blank" rel="noopener">作品來源</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">授權</a></p>');$('#nature-volume').addEventListener('input',e=>{const a=natureState();a.volume=Number(e.target.value)/100;for(const {g,volume} of a.loops.values())g.gain.setTargetAtTime(volume*a.volume,a.ctx.currentTime,.1)})
+}
+function natureTick(){const a=natureState();refreshNature();if(!settings.muted&&!paused&&state.scene==='meadow'&&performance.now()-a.lastBleat>11000){a.lastBleat=performance.now();naturalCue('sheep',.11)}}
+document.addEventListener('visibilitychange',refreshNature);
+
+function registerStory(){if(window.storyRegistered)return;window.storyRegistered=true;
+ const add=(id,title,time,after)=>{if(SCENES.some(s=>s.id===id))return;SCENES.splice(SCENES.findIndex(s=>s.id===after)+1,0,{id,title,time})};
+ add('river','溪邊的倒影','06:00','meadow');add('hill','山頂回望','06:40','river');add('gorge','越走越遠','07:20','hill');add('homeward','一起走回家','14:30','reunion');
+ const times={intro:'00:00',quiz:'00:30',multiply:'04:00',meadow:'05:00',river:'06:15',hill:'06:50',gorge:'07:20',count:'08:05',choice:'08:50',map:'09:40',dual:'12:00',reunion:'13:45',homeward:'14:30',value:'15:00',gospel:'17:00',waiting:'20:30',closing:'23:00'};SCENES.forEach(s=>s.time=times[s.id]);
+ DEFAULT_NOTES.meadow='【05:00–06:15｜草原生活與離開】\n進場先停在紅圍巾小羊近景，由主領介紹這個故事。\n下一步1：拉遠並巡看羊群生活，可接「有的小羊喜歡吃草，有的喜歡玩，有的喜歡睡覺……」。\n下一步2：一次播放蝴蝶吸引、歪頭、試走、回頭、追逐和跑出畫面。主領暫時假裝沒有發現，留時間讓孩子提醒。\n下一步3：跟著小羊到溪邊，繼續描述越走越遠。\n這些小事件是繪本演繹，不當作聖經原文。';
+ DEFAULT_NOTES.count=DEFAULT_NOTES.count.replace('06:30–08:00','08:05–08:50');DEFAULT_NOTES.choice=DEFAULT_NOTES.choice.replace('08:00–09:30','08:50–09:40');DEFAULT_NOTES.reunion=DEFAULT_NOTES.reunion.replace('14:00–15:00','13:45–14:30');
+ DEFAULT_NOTES.river='【溪邊倒影｜演繹】\n小羊喝水，看見水裡的自己，歪頭觀察。鼻子碰到水，水紋打散倒影，牠小跳一下。蝴蝶又飛過去，牠便繼續追。\n從草原按一次就自動播放溪邊完整小事件，完成後停留；再按一次就進入山丘並播完整段。';
+ DEFAULT_NOTES.hill='【山頂回望｜演繹】\n小羊爬上坡頂。讓孩子看看遠處小白點：那是牠原本的羊群。\n「牠以為只走一點點，原來已經這麼遠了。」\n進入山丘的同一次操作會自動完成爬坡與回望；停留讓孩子觀察，再按一次就進入峽谷並播完整段。';
+ DEFAULT_NOTES.gorge='【峽谷迷路｜演繹】\n蝴蝶繞過岩石消失，小羊跟過去，再回頭，卻不認得路。牠咩一聲，只聽到回音。\n進入峽谷的同一次操作會播放追蝶、蝴蝶消失、折返、回音與焦急，最後停在大樹旁；不需再按下一步啟動子事件。\n這裡先讓小羊不安；狼嚎與掉淚留到後面的雙視角段落。';
+ DEFAULT_NOTES.map='【沿同一路線尋找｜演繹】\n牧羊人依序經過溪邊、山丘、峽谷。讓孩子認出扁石、歪樹、缺角岩石。\n每一站：下一步播放走近、查看、張口呼叫和停下聽；完成後留在線索畫面。\n溪邊發現腳印；山頂找尋方向；峽谷白色物體是石頭。\n可問：「繼續找，還是回家？」接著下一步繼續，最後先到等待雙畫面，才進重逢。';
+ DEFAULT_NOTES.dual='【小羊等待／牧人尋找｜演繹】\n先讓孩子觀察兩邊。下一步播放24秒雙視角段落：前14秒主要看小羊害怕、哭泣與擦淚；再6秒主要看牧人，最後4秒並看兩邊。小羊張望、害怕縮身、掉淚和擦淚；遠處一段短狼嚎，牧羊人仍然爬坡、呼叫、聆聽與繼續尋找。\n沒有人的哭聲或台詞配音；由主領講述。\n可問：「小羊看得到牧羊人嗎？牧羊人有沒有忘記牠？」\n再下一步才進重逢。';
+ DEFAULT_NOTES.homeward='【同樣的路，一起回家｜演繹】\n下一步依序回看峽谷、山丘、溪邊：小羊已經在牧羊人肩上，慢慢安心睡著。\n「剛剛這條路，牠是一個人走的；現在有人陪牠回家。」\n回到草原100隻，留時間歡喜；下一步進A。';
+}
+function storyWorld(site,content='',night=false){
+ const ix=typeof site==='number'?site:{river:0,hill:1,gorge:2,shelter:3}[site];
+ return `<div id="camera" class="camera route-world ${night?'night-route':''}" data-site="${ix}"><div class="scene-bg route-bg" style="background-image:var(--art-journey);background-size:200% 200%;background-position:${ix%2*100}% ${Math.floor(ix/2)*100}%"></div><div class="cast">${content}</div><div class="route-front ${ix>=2?'canyon-front':''}" aria-hidden="true"><i class="near-stone"></i><i class="near-grass"></i></div></div>`
+}
+function trailHTML(){return '<div class="trail-marks" aria-hidden="true">'+Array.from({length:7},(_,i)=>`<i style="left:${i*26}px;top:${Math.sin(i)*14}px"></i>`).join('')+'</div>'}
+function routeCaption(t){return `<div class="route-caption">${t}</div>`}
+function storyLabels(){
+ const s=state.scene,p=state.step;
+ if(s==='meadow')return ['看看羊群的生活 →','蝴蝶把小羊帶到哪裡？ →','溪邊：倒影與繼續追逐 →'][p]||'溪邊：倒影與繼續追逐 →';
+ if(s==='river')return p?'山丘：爬坡與回望 →':'小羊發現了什麼？ →';
+ if(s==='hill')return p?'峽谷：追蝶、折返與迷路 →':'跟著牠爬上山頂 →';
+ if(s==='gorge')return ['蝴蝶繞過去了 →','牠找得到回去的路嗎？ →','回頭看看牧羊人 →'][p];
+ if(s==='count'&&p>=2)return p===2?'看看牧羊人的反應 →':'牧羊人會怎麼做？ →';
+ if(s==='map')return p?(state.routeSite===2?(p===1?'靠近看看，揭曉答案 →':'繼續往深處找 →'):'繼續沿路找 →'):['到溪邊尋找 →','翻過山丘尋找 →','進入峽谷尋找 →'][state.routeSite||0];
+ if(s==='dual')return p?'讓他們重逢 →':'看看等待與尋找 →';
+ if(s==='reunion'&&p===5)return '一起走回家 →';
+ if(s==='homeward')return p?'每一隻都重要 →':'沿著同一條路回家 →';
+ return null;
+}
+function filmNextLabel(){return storyLabels()}
+function render(){
+ window.storyActing=null;
+ registerStory();renderCinema();const el=$('#scene'),s=state.scene,p=state.step;let art=null;
+ if(s==='intro'){
+  const b=el.querySelector('[data-action="start"]');if(b)b.textContent='開始故事・開啟輕音樂 →';
+  el.querySelector('.hero-copy').insertAdjacentHTML('beforeend','<button class="silent-entry" data-action="silent-start">靜音開始</button>');
+ }
+ if(s==='meadow'){if(p===0)camera(-720,-340,1.5);if(p===1)camera();if(p>=2){$('#hero-lamb')?.remove();$('#film-butterfly')?.remove();camera()}}
+ if(s==='river')art=storyWorld(0,actor('lamb',p?730:390,p?400:510,290,p?2:0,'route-lamb','breathe')+(p?'':`<div id="water-reflection">${actor('lamb',0,0,290,0,'','breathe')}</div>`)+butterflyHTML(1110,350));
+ if(s==='hill')art=storyWorld(1,`<div class="distant-flock">${rasterFlock(99)}</div>`+actor('lamb',p?1050:390,p?350:590,p?205:300,p?1:2,'route-lamb',p?'breathe':'walk-sheep')+butterflyHTML(1270,285));
+ if(s==='gorge')art=storyWorld(p===2?3:2,actor(p===2?'emotion':'lamb',p===2?260:p===1?1000:360,p===2?490:p===1?420:560,p===2?330:p===1?190:270,p===2?0:2,'route-lamb',p===2?'waiting-idle':'breathe')+(p<2?butterflyHTML(1210,340):''),p===2);
+ if(s==='count'&&p===3){const man=$('#film-shepherd');spritePose(man,5);camera(-600,-70,1.35)}
+ if(s==='map')art=inferenceSearchArt();
+ if(s==='dual'){
+  art=`<div id="dual-book" class="dual-book"><div class="book-half left-half"><div class="half-bg route-bg" style="background-image:var(--art-journey);background-size:3200px 1800px;background-position:-2000px -900px"></div>${actor('emotion',120,425,400,p?1:0,'waiting-lamb','waiting-idle')}<p>小羊在等待</p></div><div class="book-half right-half"><div id="seeking-bg" class="half-bg route-bg" style="background-image:var(--art-journey);background-size:3200px 1800px;background-position:${p?'-400px -900px':'-2000px 0px'}"></div>${actor('seek',230,300,460,0,'seeking-man','climb-idle')}<p>牧羊人仍在尋找</p></div></div>`;
+  if(p)art+=`<div class="dual-question">小羊看不到牧羊人，牧羊人有沒有忘記牠？</div>`;
+ }
+ if(s==='reunion'){
+  art=storyWorld(3,p===0?actor('emotion',240,485,340,1,'found-lamb','waiting-idle')+actor('shepherd',1450,330,440,1,'finding-man','walk-man'):actor('shepherd',610,240,520,4,'carrying-man','breathe'),true)+`<div class="counter">${p?'100':'99'}<small>隻小羊</small></div>`+(p?heading('找到你了！','quiet'):'');
+ }
+ if(s==='homeward')art=p?filmWorld(rasterFlock(99)+actor('seek',1130,330,410,3,'','breathe'))+`<div class="counter">100<small>隻小羊</small></div>`:storyWorld(2,actor('seek',490,290,500,3,'home-man','breathe'));
+ if(s==='waiting')art=storyWorld(3,actor('lamb',110,500,350,6,'waiting-lamb','waiting-idle')+actor('shepherd',1220,380,190,5,'distant-shepherd','breathe'),true)+(p?'<div class="message-box night" style="left:530px;top:140px;font-size:47px">等待，不代表天父忘記了你。</div>':'');
+ if(art!==null){stopHabitat();el.innerHTML=art;mountHabitat();renderVerse();}
+ if(s==='map'&&(state.routeSite||0)>0&&!(state.routeSite===2&&p))$('#route-man').style.transform='scaleX(-1)';
+ if(s==='river'||s==='hill'||s==='gorge'||s==='homeward')camera(-30,-12,1.04);
+ mountInference();installNatureUI();refreshNature();updateDock();$('#mute-button').textContent=settings.muted?'聲音關':'聲音開';
+}
+function next(){
+ if(busy){busy.finish();return}
+ const s=state.scene,p=state.step;
+ if(s==='meadow'){checkpoint();if(p===0)tourFlock();else if(p===1)departTogether();else{transition('river');playReflection()}return}
+ if(s==='river'){checkpoint();if(p===0)playReflection();else{transition('hill');playHill()}return}
+ if(s==='hill'){checkpoint();if(p===0)playHill();else{transition('gorge');playCanyon()}return}
+ if(s==='gorge'){checkpoint();if(p===0)playCanyon();else if(p===1)playLost();else transition('count');return}
+ if(s==='count'&&p>=2){checkpoint();if(p===2){state.step=3;render()}else transition('choice');return}
+ if(s==='map'){checkpoint();if(p===0)searchRoute();else if(state.routeSite===2&&p===1)revealWhiteStone();else if((state.routeSite||0)<2){state.routeSite=(state.routeSite||0)+1;state.step=0;render()}else transition('dual');return}
+ if(s==='dual'){checkpoint();if(p===0)playDual();else transition('reunion');return}
+ if(s==='reunion'&&p===0){checkpoint();reuniteStory();return}
+ if(s==='reunion'&&p===5){checkpoint();transition('homeward');return}
+ if(s==='homeward'){checkpoint();if(p===0)playHome();else transition('value');return}
+ legacyNext();
+}
+function storyAnimation(duration,update,done,steps=true){let lastStep=-1;animate(duration,t=>{const beat=Math.floor(t*duration/620);if(steps&&beat!==lastStep){lastStep=beat;if(t>0&&t<.97)naturalStep(.065)}update(t)},done)}
+function tourFlock(){
+ const entries=window.habitat.entries,at=id=>{const e=entries.find(e=>e.id===id);return {x:parseFloat(e.a.style.left),y:parseFloat(e.a.style.top),w:parseFloat(e.a.style.width)}};
+ const focus=id=>{const a=at(id),z=1.9;return [Math.max(-1440,Math.min(0,800-(a.x+a.w/2)*z)),Math.max(-810,Math.min(0,450-(a.y+a.w/2)*z)),z]};
+ const shots=[[-720,-340,1.5],[0,0,1],focus(77),focus(63),focus(88),focus(92),[0,0,1]];
+ $('#camera .cast').insertAdjacentHTML('beforeend','<i id="tour-leaf" class="tour-leaf" hidden></i><div id="tour-bird" class="tour-bird" hidden><div class="bird-sprite"></div></div>');
+ storyAnimation(20000,t=>{const v=t*(shots.length-1),i=Math.min(shots.length-2,Math.floor(v)),u=v-i,e=u*u*(3-2*u),a=shots[i],b=shots[i+1];camera(a[0]+(b[0]-a[0])*e,a[1]+(b[1]-a[1])*e,a[2]+(b[2]-a[2])*e);const acts=new Map();
+  if(t>.2&&t<.44){const q=(t-.2)/.24;for(const id of [77,78])acts.set(id,{pose:q>.45&&q<.72?0:1,x:(id===77?1:-1)*Math.sin(q*Math.PI)*8,tilt:Math.sin(q*12)*2})}
+  if(t>.35&&t<.59){const q=(t-.35)/.24;for(const id of [62,63,64])acts.set(id,{walk:true,x:Math.sin(q*Math.PI*2+(id-62)*.2)*20,y:-Math.abs(Math.sin(q*17+(id-62)))*9})}
+  const leaf=$('#tour-leaf'),bird=$('#tour-bird');leaf.hidden=!(t>.5&&t<.79);bird.hidden=!(t>.69&&t<.94);
+  if(t>.5&&t<.79){const q=(t-.5)/.29,a=at(88);place(leaf,a.x+a.w*.5+Math.sin(q*8)*5,a.y-100+Math.min(q/.65,1)*(100+a.w*.38));acts.set(88,{pose:q<.65?2:q<.82?0:1,tilt:q>.65?Math.sin(q*30)*4:0,sx:q>.82?1.07:1,sy:q>.82?.94:1})}
+  if(t>.69&&t<.94){const q=(t-.69)/.25,a=at(92),fly=Math.max(0,(q-.35)/.65);place(bird,a.x+45+fly*140,a.y+12-fly*120);acts.set(92,{pose:3,x:q<.35?q*30:10,tilt:-4-fly*3})}
+  window.storyActing=acts;
+ },()=>{window.storyActing=null;state.step=1;render()},false);
+}
+function departTogether(){
+ const hero=$('#hero-lamb'),b=$('#film-butterfly');
+ storyAnimation(14000,t=>{
+  if(t<.28){const u=t/.28;camera(-720*u,-340*u,1+.5*u);spritePose(hero,u>.45?1:0);hero.style.transform=`rotate(${-Math.sin(u*Math.PI)*6}deg)`;place(b,1300+Math.sin(u*7)*50,490+Math.cos(u*7)*30)}
+  else if(t<.55){const u=(t-.28)/.27;camera(-720+u*220,-340+u*150,1.5-.2*u);place(hero,1110+u*90,590-Math.abs(Math.sin(u*10))*8);hero.classList.toggle('walk-sheep',!(u>.38&&u<.6));if(u>.38&&u<.6)spritePose(hero,1);place(b,1320+u*100,480+Math.sin(u*8)*30)}
+  else{const u=(t-.55)/.45;hero.classList.add('walk-sheep');place(hero,1200+u*650,590-Math.abs(Math.sin(u*16))*21);place(b,1420+u*600,460+Math.sin(u*12)*45);const e=Math.max(0,(u-.55)/.45);camera(-500*(1-e),-190*(1-e),1.3-.3*e)}
+ },()=>{state.step=2;render()});
+}
+function playReflection(){
+ const a=$('#route-lamb'),r=$('#water-reflection');storyAnimation(8500,t=>{inferenceBeat('river',t);camera(-160*t,-65*t,1+.2*t);if(t<.35){a.style.transform=`rotate(${Math.sin(t*9)*-8}deg)`;r.style.opacity='.28'}else if(t<.6){a.style.transform=`translate(${-Math.sin((t-.35)/.25*Math.PI)*32}px,${-Math.sin((t-.35)/.25*Math.PI)*30}px)`;r.style.opacity='.13';r.classList.add('rippling')}else{r.classList.remove('rippling');r.style.opacity=Math.max(0,1-(t-.6)/.25)*.13;a.classList.add('walk-sheep');place(a,390+(t-.6)/.4*340,510-(t-.6)/.4*110)}},()=>{state.step=1;render()});
+}
+function playHill(){const a=$('#route-lamb');a.classList.add('walk-sheep');storyAnimation(8500,t=>{inferenceBeat('hill',t);place(a,390+660*t,590-240*t-Math.abs(Math.sin(t*20))*6);a.style.width=a.style.height=(300-95*t)+'px';camera(-130*(1-t),-55*(1-t),1.16-.16*t);if(t>.72){a.classList.remove('walk-sheep');spritePose(a,1);a.style.transform='scaleX(-1)'}},()=>{state.step=1;render()})}
+
+// One animation handle owns the entire location, so Finish/Back/Pause apply to all beats.
+function playCanyon(){
+ const a=$('#route-lamb'),b=$('#film-butterfly');let called=false;
+ storyAnimation(17000,t=>{inferenceBeat('gorge',t);
+  if(t<.5){const u=t*2;a.classList.add('walk-sheep');place(a,360+u*640,560-u*140);a.style.width=a.style.height=(270-u*80)+'px';place(b,1210+u*400,340-u*110);b.style.opacity=Math.max(0,1-u*1.5);camera(-120*u,-30*u,1+.1*u)}
+  else{const u=(t-.5)*2;b.style.opacity='0';a.style.width=a.style.height='190px';if(u<.45){a.classList.add('walk-sheep');place(a,1000-u/.45*170,420+u*45);a.style.transform='scaleX(-1)'}else{a.classList.remove('walk-sheep');a.style.transform=`rotate(${Math.sin(u*15)*4}deg)`}if(u>.6&&!called){called=true;naturalCue('sheep',.2,null,.94,true)}camera(-120*(1-u),-30*(1-u),1+.1*(1-u))}
+ },()=>{state.step=2;render()});
+}
+
+function playGorge(){const a=$('#route-lamb'),b=$('#film-butterfly');a.classList.add('walk-sheep');storyAnimation(8500,t=>{place(a,360+t*640,560-t*140);a.style.width=a.style.height=270-t*80+'px';place(b,1210+t*400,340-t*110);b.style.opacity=Math.max(0,1-t*1.5);camera(-120*t,-30*t,1+.1*t)},()=>{state.step=1;render()})}
+function playLost(){
+ const a=$('#route-lamb');a.classList.add('walk-sheep');let called=false;storyAnimation(8500,t=>{if(t<.45){place(a,1000-t/.45*170,420+t*45);a.style.transform='scaleX(-1)'}else{a.classList.remove('walk-sheep');a.style.transform=`rotate(${Math.sin(t*15)*4}deg)`}if(t>.6&&!called){called=true;naturalCue('sheep',.2,null,.94,true)}camera(-450*(1-t),-120*(1-t),1.25-.25*t)},()=>{state.step=2;render()})
+}
+function searchRoute(){
+ const a=$('#route-man'),ix=state.routeSite||0;storyAnimation(9200,t=>{
+  if(t<.58){const u=t/.58;if(ix===0){place(a,1000-u*570,240+u*140);a.style.width=a.style.height=(360+80*u)+'px'}else if(ix===1){place(a,300+u*730,480-300*u);a.style.width=a.style.height=(440-80*u)+'px'}else place(a,300+u*540,380-80*u);if(ix===1&&t>.12){a.classList.remove('walk-man');a.dataset.kind='seek';a.querySelector('.sprite').style.backgroundImage='var(--art-seek)';a.querySelector('.sprite').style.backgroundSize='200% 200%';spritePose(a,0);a.classList.add('climb-idle')}}
+  else if(t<.79){a.classList.remove('walk-man','climb-idle');a.dataset.kind='shepherd';a.querySelector('.sprite').style.backgroundImage='var(--art-shepherd)';a.querySelector('.sprite').style.backgroundSize='300% 200%';spritePose(a,ix===2?5:3)}
+  else if(ix===2){a.dataset.kind='shepherd';a.querySelector('.sprite').style.backgroundImage='var(--art-shepherd)';a.querySelector('.sprite').style.backgroundSize='300% 200%';spritePose(a,5)}else{a.dataset.kind='seek';a.querySelector('.sprite').style.backgroundImage='var(--art-seek)';a.querySelector('.sprite').style.backgroundSize='200% 200%';spritePose(a,1)}
+  camera(-60*Math.sin(t*Math.PI),-20*Math.sin(t*Math.PI),1+.07*Math.sin(t*Math.PI));
+ },()=>{state.step=1;render()});
+}
+function playDual(){
+ const book=$('#dual-book'),lamb=$('#waiting-lamb'),man=$('#seeking-man'),bg=$('#seeking-bg');let wolf=false,bleat=false,lastFoot=-1;
+ // 14 seconds with the lamb, 6 with the shepherd, then 4 together. One manual trigger.
+ storyAnimation(24000,t=>{const seconds=t*24;
+  book.className='dual-book '+(seconds<14?'focus-left':seconds<20?'focus-right':'');
+  spritePose(lamb,seconds<4.5?0:seconds<9?1:seconds<12?2:seconds>20&&seconds<22?2:1);
+  lamb.style.transform=`translate(${Math.sin(seconds*1.5)*5}px,${Math.sin(seconds*2.5)*2}px) rotate(${Math.sin(seconds*2.1)*2}deg)`;
+  if(seconds>2.1&&!wolf){wolf=true;naturalCue('wolf',.15,3.8)}
+  if(seconds>5.5&&!bleat){bleat=true;naturalCue('sheep',.16,null,.94)}
+  const site=seconds<8?0:seconds<17?1:2;bg.style.backgroundPosition=`${-(site%2*1600+400)}px ${-Math.floor(site/2)*900}px`;
+  spritePose(man,seconds>15&&seconds<17?1:0);place(man,350-Math.sin(t*Math.PI)*190,320-Math.abs(Math.sin(seconds*1.9))*7);
+  const beat=Math.floor(seconds*1000/680);if(beat!==lastFoot&&((seconds>14&&seconds<15)||seconds>17&&seconds<20)){lastFoot=beat;naturalStep(.055)}
+ },()=>{state.step=1;render()},false);
+}
+function reuniteStory(){
+ const man=$('#finding-man'),lamb=$('#found-lamb');let called=false;storyAnimation(10500,t=>{
+  if(t<.57){place(man,1450-Math.min(t/.57,1)*760,330);spritePose(lamb,t<.2?1:0);camera(-170*Math.sin(t*Math.PI),-65*Math.sin(t*Math.PI),1+.17*Math.sin(t*Math.PI))}
+  else if(t<.85){man.classList.remove('walk-man');man.dataset.kind='seek';man.querySelector('.sprite').style.backgroundImage='var(--art-seek)';man.querySelector('.sprite').style.backgroundSize='200% 200%';spritePose(man,2);spritePose(lamb,3);place(lamb,240+(t-.57)/.28*390,485-Math.abs(Math.sin((t-.57)*40))*20);if(!called){called=true;naturalCue('sheep',.2)}}
+  else{man.dataset.kind='shepherd';man.querySelector('.sprite').style.backgroundImage='var(--art-shepherd)';man.querySelector('.sprite').style.backgroundSize='300% 200%';spritePose(man,4);lamb.style.opacity='0'}
+ },()=>{state.step=1;render()});
+}
+function playHome(){
+ const man=$('#home-man'),bg=$('.route-bg');storyAnimation(12500,t=>{const site=t<.34?2:t<.67?1:0;bg.style.backgroundPosition=`${site%2*100}% ${Math.floor(site/2)*100}%`;place(man,490+Math.sin(t*Math.PI*2)*140,290-Math.abs(Math.sin(t*23))*5);man.style.transform=`rotate(${Math.sin(t*20)*1.3}deg)`;camera(-50*Math.sin(t*Math.PI),-15,1.04)},()=>{state.step=1;render()});
+}
+function action(name,value){
+ if(name==='start'||name==='silent-start'){settings.muted=name==='silent-start';save('sheep-settings-v1',settings);if(!settings.muted)unlockNature();legacyAction('start');return}
+ if(name==='mute'){settings.muted=!settings.muted;if(settings.muted)stopSound();else unlockNature();save('sheep-settings-v1',settings);updateDock();return}
+ if(name==='test-sound'){settings.muted=false;unlockNature().then(()=>naturalCue('sheep',.2));updateDock();return}
+ legacyAction(name,value);refreshNature();
+}
+
+
+// Visual evidence is planted on the outbound route before the shepherd finds it.
+function inferenceQuestion(text){return `<aside class="inference-question">${text}</aside>`}
+function evidenceBranch(caught=true){return `<div class="evidence-branch" aria-label="溪邊枝條${caught?'掛著紅色纖維':''}"><svg viewBox="0 0 180 160" aria-hidden="true"><g filter="url(#paper-grain)"><path d="M12 155 30 107 49 75 57 17 64 15 61 77 95 48 133 38 137 44 100 57 63 91 39 118 23 157Z" fill="#9d8769"/><path d="M99 54Q113 57 122 76T119 107Q127 123 137 117" class="red-fibre" fill="none" stroke="#b76658" stroke-width="6" stroke-linecap="round" style="opacity:${caught?1:0}"/><path d="m121 106 9 4m-5-2 3-8" class="red-fibre" stroke="#b76658" stroke-width="2" style="opacity:${caught?1:0}"/></g></svg></div>`}
+function evidenceTracks(walking=false){
+ const pair=(x,y,angle,i)=>`<g class="evidence-print" data-index="${i}" transform="translate(${x} ${y}) rotate(${angle})" opacity="${walking?0:.8}"><path d="M-7-8Q-13-3-9 6L-3 8-2-5Z M4-7 3 7 9 6Q13-3 7-9Z" fill="#84735c"/></g>`;
+ const trail=Array.from({length:9},(_,i)=>pair(610+i*50,650-i*23,-65,i)).join('');
+ const other=Array.from({length:4},(_,i)=>pair(570-i*45,660-i*14,-110,i)).join('');
+ return `<svg class="evidence-tracks" viewBox="0 0 1600 900" aria-label="兩組方向不同的腳印"><g class="trail-upstream">${trail}</g><g class="trail-other" opacity=".38">${other}</g></svg>`
+}
+function mysteryRock(revealed=false){return `<div id="mystery-rock" class="mystery-rock ${revealed?'revealed':''}" aria-label="${revealed?'原來是一塊白石':'岩石後露出白色輪廓'}"><svg viewBox="0 0 260 180" aria-hidden="true"><g filter="url(#paper-grain)"><path d="M50 141Q25 120 42 91Q32 65 60 55Q69 29 98 38Q123 22 145 47Q179 44 179 76Q199 94 182 120L164 145Z" fill="#eee8da"/><path class="stone-detail" d="m57 93 45-11 32-34m-32 34 29 35 48-5m-48 5-18 23" fill="none" stroke="#bdb6a6" stroke-width="4"/><path class="rock-cover" d="M5 174 0 109 34 84 84 103 137 81 198 115 230 171Z" fill="#ad9e89"/></g></svg></div>`}
+function inferenceSearchArt(){
+ const ix=state.routeSite||0,p=state.step;
+ const x=ix===0?(p?430:1000):ix===1?(p?1030:300):(p?840:300),y=ix===0?(p?380:240):ix===1?(p?180:480):(p?300:380),w=ix===0?(p?440:360):ix===1?(p?360:440):440;
+ const pose=ix===2&&p?(p===1?5:3):ix===0&&p?3:1,kind=(ix===2||ix===0)&&p?'shepherd':p?'seek':'shepherd';
+ let content=actor(kind,x,y,w,pose,'route-man',p?'breathe':'walk-man');
+ if(ix===0)content+=evidenceTracks()+evidenceBranch();
+ if(ix===2)content+=mysteryRock(p===2);
+ let html=storyWorld(ix,content);
+ if(p&&ix===0)html+=inferenceQuestion('你會往哪裡找？指出一個支持你的線索。');
+ if(p&&ix===1)html+=routeCaption('同一棵歪樹。同一條山路。再往峽谷找。');
+ if(p===1&&ix===2)html+=inferenceQuestion('白白的，一定是小羊嗎？你還需要什麼證據？');
+ if(p===2&&ix===2)html+='<div class="route-caption stone-result">原來是白石。牧羊人停了一下，仍繼續尋找。</div>';
+ return html;
+}
+function mountInference(){
+ const s=state.scene,p=state.step,cast=$('#camera .cast');
+ if(s==='river'&&cast)cast.insertAdjacentHTML('beforeend',evidenceTracks(p===0)+evidenceBranch(p>0));
+ if(['river','hill','gorge'].includes(s)&&p===0)$('#scene').insertAdjacentHTML('beforeend',`<div id="small-decision" class="small-decision">${{river:'只過這條溪就好……',hill:'到山頂，就看得見回去的路。',gorge:'就在那塊岩石後面了……'}[s]}</div>`);
+ if(s==='hill'&&p===1){$('#route-lamb').style.transform='scaleX(-1)';$('#scene').insertAdjacentHTML('beforeend',inferenceQuestion('看得見羊群，就一定找得到回去的路嗎？'))}
+ if(s==='map'&&p&&(state.routeSite||0)===0)camera(-300,-150,1.3);
+ if(s==='map'&&p&&(state.routeSite||0)===2)camera(-460,-170,1.4);
+ if(s==='map'&&((!state.routeSite&&p)||(state.routeSite===2&&p===2)))$('#route-man').style.transform='scaleX(-1)';
+ if(!window.inferenceNotesReady){window.inferenceNotesReady=true;
+  DEFAULT_NOTES.river+='\n【高年級線索】小羊經過溪邊時，圍巾輕擦枝條，留下少量紅纖維。畫面同時留下牠往上游走的腳印。先不提醒孩子記線索。小羊想「只過這條溪就好」，不是故意要離開羊群。';
+  DEFAULT_NOTES.hill+='\n【推理1｜15–25秒】問：看得見羊群，就一定找得到回去的路嗎？邀孩子指出距離、山坡遮擋、彎曲路線等證據。不要直接說標準答案；下一步仍一次播完整個峽谷。';
+  DEFAULT_NOTES.gorge+='\n【因果】牠每次只想再往前一點：過溪、上坡、繞岩石。回頭時已不認得路。不要說牠活該，重點是牠需要被找到。';
+  DEFAULT_NOTES.map='【高年級尋找｜三個地點】\n溪邊：播放查看後停留。問「你會往哪裡找？指出一個支持你的線索。」紅纖維和相連的腳印共同支持上游方向；不只靠顏色。\n山丘：認出同一棵歪樹與山路，牧人循相同路線繼續。\n峽谷：第一段停在白色輪廓，還沒揭曉。問「那一定是小羊嗎？還需要什麼證據？」下一步才靠近、查看並揭曉白石。再下一步繼續找，進入等待雙畫面。\n三個問題（含山頂）各聽1–2位孩子說理由，約15–25秒；可直接往下略過口頭討論。沒有計分、倒數或改變聖經結局。沿路細節為繪本演繹。';
+ }
+}
+function inferenceBeat(site,t){
+ const thought=$('#small-decision');if(thought)thought.style.opacity=Math.max(0,Math.min(1,(.48-t)*6));
+ if(site==='river'){
+  const caught=t>.96;document.querySelectorAll('.red-fibre').forEach(n=>n.style.opacity=caught?Math.min(1,(t-.96)/.04):0);
+  document.querySelectorAll('.trail-upstream .evidence-print').forEach((n,i)=>n.style.opacity=t>(.6+i*.035)?'.8':'0');
+  document.querySelectorAll('.trail-other .evidence-print').forEach(n=>n.style.opacity='.6');
+ }
+}
+function revealWhiteStone(){
+ const man=$('#route-man'),rock=$('#mystery-rock');$('#scene .inference-question')?.remove();
+ storyAnimation(4200,t=>{rock.style.setProperty('--reveal',t);camera(-460-t*160,-170-t*60,1.4+t*.14);man.classList.remove('walk-man');man.dataset.kind='shepherd';const sprite=man.querySelector('.sprite');sprite.style.backgroundImage='var(--art-shepherd)';sprite.style.backgroundSize='300% 200%';spritePose(man,t<.5?5:3);man.style.transform=t<.5?'':'scaleX(-1)';place(man,840+t*55,300);},()=>{state.step=2;render()},false);
+}
+
+setInterval(natureTick,1000);
+
+document.addEventListener("pointerdown",e=>{if(e.pointerType==="touch")return;document.querySelector("#click-ripple")?.remove();const r=document.createElement("div");r.id="click-ripple";r.style.left=(e.clientX-29)+"px";r.style.top=(e.clientY-29)+"px";document.body.append(r);setTimeout(()=>r.remove(),550)});
+</script>
+</body></html>

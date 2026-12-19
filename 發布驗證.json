@@ -1,0 +1,16 @@
+{
+  "entry": "index.html",
+  "entry_bytes": 120913,
+  "file_count": 24,
+  "largest_file_bytes": 3010465,
+  "all_files_below_25MB": true,
+  "fewer_than_100_files": true,
+  "relative_asset_paths": true,
+  "offline_original_sha256": "8217a619f9ff8fe429936ef74f8b8cc89a8a135bf71984d2c81d430cebf01d7c",
+  "http_subpath_checks": 19,
+  "http_subpath_passed": 19,
+  "http_subpath_failures": [],
+  "page_errors": [],
+  "failed_requests": [],
+  "audio_decoded": 7
+}
